@@ -1,0 +1,7 @@
+# Design source files — not needed for the web app
+*.psd
+*.ai
+map_digitizer.html
+map_view.html
+card_builder.html
+\archive

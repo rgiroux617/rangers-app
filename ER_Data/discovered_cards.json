@@ -1,0 +1,700 @@
+[
+  {
+    "name": "Prowling Wolhund",
+    "keywords1": "Being / Predator / Mammal",
+    "keywords2": "",
+    "terrain": "woods",
+    "placement": "within_reach",
+    "presence": 2,
+    "harm": 4,
+    "progress": 6,
+    "artwork": "ER_Art/prowling_wolhund.png",
+    "topBleed": 34,
+    "frameHeight": 771,
+    "condition1": "If there is another predator in play, this predator comes into play exhausted.",
+    "condition2": "",
+    "tests": [],
+    "challenge": {
+      "sun": "Ready another Prowling Wolhund",
+      "crest": "If you have 3 or more fatigue, exhaust this being.  Suffer 1 injury",
+      "mountain": ""
+    },
+    "deck": {
+      "artist": "",
+      "set": "woods",
+      "number": 3,
+      "copyright": "©2026 Bugman LLC"
+    }
+  },
+  {
+    "name": "Sitka Buck",
+    "keywords1": "Being / Prey/ Mammal",
+    "keywords2": "",
+    "terrain": "woods",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 3,
+    "progress": 5,
+    "artwork": "ER_Art/sitka_buck.png",
+    "topBleed": 42,
+    "frameHeight": 706,
+    "condition1": "If there is another predator in play, this predator comes into play exhausted.",
+    "condition2": "",
+    "tests": [],
+    "challenge": {
+      "sun": "If there is another active Sitka Buck, exhaust this being.  Add 2 {harm} to both this and the other Sitka Buck.",
+      "crest": "If there is an active Sitka Doe, the buck charges.  Suffer 1 injury.",
+      "mountain": "If there is another active predator, exhaust it. Add 2 {harm} to it, then add {harm} to this being equal to that predator's presence."
+    },
+    "deck": {
+      "artist": "",
+      "set": "woods",
+      "number": 6,
+      "copyright": "©2026 Bugman LLC"
+    }
+  },
+  {
+    "name": "Sitka Doe",
+    "keywords1": "Being / Prey/ Mammal",
+    "keywords2": "",
+    "terrain": "woods",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 2,
+    "progress": 4,
+    "artwork": "ER_Art/sitka_doe.png",
+    "topBleed": 0,
+    "frameHeight": 748,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "SPI",
+        "approach": "conflict",
+        "verb": "Shoo",
+        "difficulty": 1,
+        "flavor": "away the skittish grazer to",
+        "effect": "move this being",
+        "fail": ""
+      }
+    ],
+    "challenge": {
+      "sun": "If there are 1 or more Sitka Bucks in play, they are drawn to the doe. Move each Sitka Buck within reach.",
+      "crest": "",
+      "mountain": "If there is an active predator, exhaust it. Add {harm} to this being equal to that predator's presence."
+    },
+    "deck": {
+      "artist": "",
+      "set": "woods",
+      "number": 7,
+      "copyright": "©2026 Bugman LLC"
+    }
+  },
+  {
+    "name": "Caustic Mulcher",
+    "keywords1": "Being / Biomeld",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 3,
+    "harm": 6,
+    "progress": 9,
+    "artwork": "ER_Art/caustic_mulcher.png",
+    "topBleed": 155,
+    "frameHeight": 345,
+    "condition1": "Beings attached to this being do not ready.",
+    "condition2": "if a {ranger} is on this biomeld, you cannot travel and rangers on this biomeld cannot be moved except by this test:",
+    "tests": [
+      {
+        "aspect": "FIT",
+        "approach": "conflict",
+        "verb": "Wrest",
+        "difficulty": 2,
+        "flavor": "them free of the mulcher's grasp to",
+        "effect": "exhaust this biomoed, then remove a {ranger} or unattach a being from it.  If you unattach a being, place it in the same area as this biomeld",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "If there is another active being , exhaust it and attach it to this biomeld. If not, move your ranger to this biomeld.",
+      "crest": "Add 1 {harm} to each being attached to this biomeld.  Each ranger with their token on this Biomeld suffers 1 injury.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "woods",
+      "number": 8,
+      "copyright": "©2026 Bugman LLC"
+    }
+  },
+  {
+    "name": "Sunberry Bramble",
+    "keywords1": "Feature / Flora / Food",
+    "keywords2": "",
+    "terrain": "woods",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 2,
+    "progress": 3,
+    "artwork": "ER_Art/sunberry_bramble.png",
+    "topBleed": 41,
+    "frameHeight": 906,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "reason",
+        "verb": "Pluck",
+        "difficulty": 2,
+        "flavor": "the thorn-ringed fruit to",
+        "effect": "add 1 {harm} to this feature and soothe 2 fatigue. If you fail, this feature fatigues you.",
+        "fail": ""
+      }
+    ],
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": "If there is an active prey, exhaust it. {then} Add {progress} to it, and {harm} to this feature, both equal to that prey's presence."
+    },
+    "deck": {
+      "artist": "",
+      "set": "woods",
+      "number": 9,
+      "copyright": "©2026 Bugman LLC"
+    }
+  },
+  {
+    "name": "Overgrown Thicket",
+    "keywords1": "Feature / Flora / Food",
+    "keywords2": "Obstacle",
+    "terrain": "woods",
+    "placement": "on_the_way",
+    "presence": 1,
+    "harm": 3,
+    "progress": 8,
+    "artwork": "ER_Art/overgrown_thicket.png",
+    "topBleed": 0,
+    "frameHeight": 794,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "exploration",
+        "verb": "Hunt",
+        "difficulty": 1,
+        "flavor": "for a way through the dense foliage to",
+        "effect": "add {progress} to this feature equal to your effort.",
+        "fail": ""
+      }
+    ],
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": "Discard one {progress} from this feature. {then} It fatigues you."
+    },
+    "deck": {
+      "artist": "",
+      "set": "woods",
+      "number": 10,
+      "copyright": "©2026 Bugman LLC"
+    }
+  },
+  {
+    "name": "Lutrinal Holt",
+    "keywords1": "Feature / Lair / Water",
+    "keywords2": "",
+    "terrain": "lakeshore",
+    "placement": "on_the_way",
+    "presence": 2,
+    "harm": 4,
+    "progress": 8,
+    "artwork": "ER_Art/lutrinal_holt.png",
+    "topBleed": 0,
+    "frameHeight": 675,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FOC",
+        "approach": "connection",
+        "verb": "Coax",
+        "difficulty": 2,
+        "flavor": "the lutrinals back to their lair to",
+        "effect": "add 1 lure to this feature. You may discard 1 token from an equipped food to commit 1 effort.",
+        "fail": "Clear {progress}: Shuffle a Romping Lutrinal into the path deck for each lure on this feature."
+      }
+    ],
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": "Exhaust this feature. {then} Search the path deck and discard for a Romping Lutrinal and put into a play."
+    },
+    "deck": {
+      "artist": "",
+      "set": "lakeshore",
+      "number": 1,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Romping Lutrinal",
+    "keywords1": "Being / Predator / Prey / Mammal",
+    "keywords2": "Ambush",
+    "terrain": "lakeshore",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 2,
+    "progress": 5,
+    "artwork": "ER_Art/romping_lutrinal.png",
+    "topBleed": 0,
+    "frameHeight": 624,
+    "condition1": "",
+    "condition2": "",
+    "tests": [],
+    "challenge": {
+      "sun": "If there is another Romping Lutrinal in play, it frolicks amongst the reeds. {then} Move it within reach.",
+      "crest": "If there are other active Romping Lutrinals, exhaust each of them and this being. {then} Suffer 1 injury.",
+      "mountain": "If there is an active predator other than a Romping Lutrinal, exhaust it. {then} Add {harm} equal to its presence to this being."
+    },
+    "deck": {
+      "artist": "",
+      "set": "lakeshore",
+      "number": 2,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Carnivorous Naiad",
+    "keywords1": "Feature / Predator / Flora / Mammal",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 2,
+    "harm": 6,
+    "progress": 9,
+    "artwork": "ER_Art/carnivorous_naiad.png",
+    "topBleed": 85,
+    "frameHeight": 509,
+    "condition1": "You cannot remove your ranger except with the following test:",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FIT",
+        "approach": "conflict",
+        "verb": "Pull",
+        "difficulty": 2,
+        "flavor": "yourself free of the constricting lake weed to",
+        "effect": "add {harm} to this feature equal to your FIT aspect and remove your {ranger} from this feature.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "The ranger with the most fatigure must discard 1 AWA or move their ranger token to this feature.",
+      "crest": "If your ranger token is on a water feature, the Naiad stabs you with its teeth. {then} Suffer 1 injury.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "lakeshore",
+      "number": 6,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Fresh Blue Kelpweed",
+    "keywords1": "Feature / Flora / Water",
+    "keywords2": "",
+    "terrain": "lakeshore",
+    "placement": "within_reach",
+    "presence": 0,
+    "harm": 2,
+    "progress": 3,
+    "artwork": "ER_Art/fresh_blue_kelpweed.png",
+    "topBleed": 0,
+    "frameHeight": 840,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FOC",
+        "approach": "reason",
+        "verb": "Wrap",
+        "difficulty": 2,
+        "flavor": "the pungent leaves around a wound to",
+        "effect": "add 1 {harm} to this feature and either heal 1 injury from a Ranger, or discard 2 {harm} from a being.",
+        "fail": ""
+      }
+    ],
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": "If there is a Romping Lutrinal within reach, it escapes through the weeds. {then} Move it along the way."
+    },
+    "deck": {
+      "artist": "",
+      "set": "lakeshore",
+      "number": 7,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Tidewater Muckets",
+    "keywords1": "Being / Prey / Water / Food",
+    "keywords2": "",
+    "terrain": "lakeshore",
+    "placement": "within_reach",
+    "presence": 0,
+    "harm": 2,
+    "progress": 3,
+    "artwork": "ER_Art/fresh_blue_kelpweed.png",
+    "topBleed": 0,
+    "frameHeight": 840,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FIT",
+        "approach": "reason",
+        "verb": "Pry",
+        "difficulty": 1,
+        "flavor": "open a shell and savor its contents to",
+        "effect": "add 1 {harm} to this being and soothe 2 fatigue.",
+        "fail": ""
+      }
+    ],
+    "challenge": {
+      "sun": "If there is an exhausted predator, ready it. {then} Exhaust this being.",
+      "crest": "",
+      "mountain": "If there is an active predator, exhaust it. {then} Add {harm} to this being equal to that predator's presence."
+    },
+    "deck": {
+      "artist": "",
+      "set": "lakeshore",
+      "number": 9,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Tributary Stream",
+    "keywords1": "Feature / Water / Obstacle",
+    "keywords2": "Obstacle",
+    "placement": "on_the_way",
+    "presence": 1,
+    "harm": 4,
+    "progress": 0,
+    "artwork": "ER_Art/tributary_stream.png",
+    "topBleed": 0,
+    "frameHeight": 794,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "SPI",
+        "approach": "connection",
+        "verb": "Soak",
+        "difficulty": 2,
+        "flavor": "your feet in the cold, clear water to",
+        "effect": "move your {ranger} to this feature and soothe fatigue equal to your effort.",
+        "fail": ""
+      },
+      {
+        "aspect": "FOC",
+        "approach": "exploration",
+        "verb": "Follow",
+        "difficulty": 2,
+        "flavor": "the cheerily winding stream to",
+        "effect": "move your {ranger} to this feature and add 1 {progress} to the location.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "lakeshore",
+      "number": 11,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Hy Pimpot, Chef",
+    "keywords1": "Being / Human / Ranger",
+    "keywords2": "Friendly",
+    "placement": "within_reach",
+    "presence": 2,
+    "harm": 3,
+    "progress": 8,
+    "artwork": "ER_Art/Hy_Pimpot.png",
+    "topBleed": 26,
+    "frameHeight": 645,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "reason",
+        "verb": "Harvest",
+        "difficulty": 2,
+        "flavor": "local plants for the stew to",
+        "effect": "attach a flora facedown to Hy. If there are 3 flora attached to Hy, he prepares his famous stew: {book} 47.4",
+        "fail": ""
+      }
+    ],
+    "clear": "Clear {harm} or {progress}: {book} 47",
+    "challenge": {
+      "sun": "",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "lone-tree-station",
+      "number": 5,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "The Bubble",
+    "keywords1": "Feature / Water / Structure",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 0,
+    "harm": 6,
+    "progress": 8,
+    "artwork": "ER_Art/The_Bubble.png",
+    "topBleed": 0,
+    "frameHeight": 791,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FIT",
+        "approach": "exploration",
+        "verb": "Swim",
+        "difficulty": 3,
+        "flavor": "down to the underwater dome to",
+        "effect": "return all of your equipped gear to your hand and move your {ranger} to this feature. If you fail, suffer 1 injury.",
+        "fail": "While your ranger token is on this card, prevent all fatigue you would suffer from the weather."
+      }
+    ],
+    "clear": "{book} 50",
+    "challenge": {
+      "sun": "",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "white-sky",
+      "number": 1,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Ar Tel, Angler",
+    "keywords1": "Being / Human / Villager",
+    "keywords2": "Friendly",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 3,
+    "progress": 8,
+    "artwork": "ER_Art/Ar_Tel.png",
+    "topBleed": 35,
+    "frameHeight": 642,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FOC",
+        "approach": "conflict",
+        "verb": "Fish",
+        "difficulty": 2,
+        "flavor": "with the affable angler to",
+        "effect": "exhaust Ar Tel.  If there is a water card in play, soothes 2 fatigue and add 1 token to each equipped food.",
+        "fail": ""
+      }
+    ],
+    "clear": "{harm} or {progress}: {book} 48",
+    "challenge": {
+      "sun": "",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "white-sky",
+      "number": 2,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Vira, Lake Guide",
+    "keywords1": "Being / Human / Villager",
+    "keywords2": "Friendly",
+    "placement": "within_reach",
+    "presence": 2,
+    "harm": 4,
+    "progress": 8,
+    "artwork": "ER_Art/Vira.png",
+    "topBleed": 0,
+    "frameHeight": 761,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "SPI",
+        "approach": "connection",
+        "verb": "Ask",
+        "difficulty": 3,
+        "flavor": "for guidance to",
+        "effect": "discard a water obstacle and add 3 {progress} to Vira.",
+        "fail": ""
+      }
+    ],
+    "clear": "{harm} or {progress}: {book} 49",
+    "challenge": {
+      "sun": "",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "white-sky",
+      "number": 3,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Elder Murtok Gral",
+    "keywords1": "Being / Human / Villager",
+    "keywords2": "Friendly",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 2,
+    "progress": 8,
+    "artwork": "ER_Art/Elder_Murtok_Gral.png",
+    "topBleed": 93,
+    "frameHeight": 526,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FOC",
+        "approach": "reason",
+        "verb": "Listen",
+        "difficulty": 3,
+        "flavor": "to the wisdom of the elders to",
+        "effect": "return a moment from your hand to your collection to choose a starting moment from your collection that you meet the aspect requirement for and add it to your hand (This alteration to your deck is premanent.)",
+        "fail": ""
+      }
+    ],
+    "clear": "{harm} or {progress}: {book} 51",
+    "challenge": {
+      "sun": "",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "white-sky",
+      "number": 4,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Oura Vos, Traveler",
+    "keywords1": "Being / Human / Villager",
+    "keywords2": "Friendly",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 3,
+    "progress": 12,
+    "artwork": "ER_Art/Oura_Vos.png",
+    "topBleed": 53,
+    "frameHeight": 650,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FOC",
+        "approach": "exploration",
+        "verb": "Ask",
+        "difficulty": 3,
+        "flavor": "Oura who she has encountered during her travels to",
+        "effect": "search the Valley set for a human and shuffle them into the path deck.",
+        "fail": ""
+      }
+    ],
+    "clear": "{harm} or {progress}: {book} 81",
+    "challenge": {
+      "sun": "",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "valley",
+      "number": 7,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Calypsa, Ranger Mentor",
+    "keywords1": "Being / Human / Villager",
+    "keywords2": "Friendly",
+    "placement": "within_reach",
+    "presence": 2,
+    "harm": 4,
+    "progress": 12,
+    "artwork": "ER_Art/Calypsa.png",
+    "topBleed": 62,
+    "frameHeight": 718,
+    "condition1": "",
+    "condition2": "",
+    "tests": [],
+    "clear": "{harm} or {progress}: {book} 85",
+    "challenge": {
+      "sun": "",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} equal to that predator's presence.",
+      "mountain": "add 1 {progress} to a path card as Calypsa lends you a hand."
+    },
+    "deck": {
+      "set": "valley",
+      "number": 9,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "name": "Quisi Vos, Rascal",
+    "keywords1": "Being / Human / Villager",
+    "keywords2": "Fatiguing, Friendly, Persistent",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 3,
+    "progress": 12,
+    "artwork": "ER_Art/Quisi_Vos.png",
+    "topBleed": 44,
+    "frameHeight": 489,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FOC",
+        "approach": "connection",
+        "verb": "Ask",
+        "difficulty": 1,
+        "flavor": "Quisis about her adventures to",
+        "effect": "add {progress} to this being equal to your effort.  Then exhaust this being. {book} 80.4",
+        "fail": ""
+      }
+    ],
+    "clear": "{progress} or {harm}: {book} 80",
+    "challenge": {
+      "sun": "Discard either 1 {progress} or 1 token from a plant, insect, or gear.",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} to this being equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "valley",
+      "number": 2,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  }
+]

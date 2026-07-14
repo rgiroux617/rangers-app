@@ -1,0 +1,670 @@
+{
+  "version": 1,
+  "image": "EBR001_Valley Map_eng.jpg",
+  "nodes": [
+    {
+      "id": "northern_outpost",
+      "name": "Northern Outpost",
+      "tier": "central",
+      "set": "Northern Outpost",
+      "x": 0.5991915517778539,
+      "y": 0.021469150329968944
+    },
+    {
+      "id": "atrox_mountain",
+      "name": "Atrox Mountain",
+      "tier": "regular",
+      "set": null,
+      "x": 0.41386814971468344,
+      "y": 0.0500902683423913
+    },
+    {
+      "id": "lone_tree_station",
+      "name": "Lone Tree Station",
+      "tier": "central",
+      "set": "Lone Tree Station",
+      "x": 0.2409825965539733,
+      "y": 0.14358592051630434
+    },
+    {
+      "id": "white_sky",
+      "name": "White Sky",
+      "tier": "central",
+      "set": "White Sky",
+      "x": 0.5015547168788625,
+      "y": 0.19955610685170808
+    },
+    {
+      "id": "the_fractured_wall",
+      "name": "The Fractured Wall",
+      "tier": "central",
+      "set": "The Fractured Wall",
+      "x": 0.8473259370718429,
+      "y": 0.2593424422554348
+    },
+    {
+      "id": "spire",
+      "name": "Spire",
+      "tier": "central",
+      "set": "Spire",
+      "x": 0.438121881057967,
+      "y": 0.3767950504658385
+    },
+    {
+      "id": "branch",
+      "name": "Branch",
+      "tier": "central",
+      "set": "Branch",
+      "x": 0.6958955508559498,
+      "y": 0.4240728843167702
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow",
+      "tier": "central",
+      "set": "Meadow",
+      "x": 0.3488806254828154,
+      "y": 0.6242087150621118
+    },
+    {
+      "id": "tumbledown",
+      "name": "Tumbledown",
+      "tier": "central",
+      "set": "Tumbledown",
+      "x": 0.44216420757236763,
+      "y": 0.9685101708074534
+    },
+    {
+      "id": "marsh_of_rebirth",
+      "name": "Marsh of Rebirth",
+      "tier": "central",
+      "set": "Marsh of Rebirth",
+      "x": 0.6847015210052034,
+      "y": 0.7753706133540372
+    },
+    {
+      "id": "golden_shore",
+      "name": "Golden Shore",
+      "tier": "regular",
+      "set": null,
+      "x": 0.5547263586699073,
+      "y": 0.0927039402173913
+    },
+    {
+      "id": "mount_nim",
+      "name": "Mount Nim",
+      "tier": "regular",
+      "set": null,
+      "x": 0.7447139398375554,
+      "y": 0.16521077251552796
+    },
+    {
+      "id": "boulder_field",
+      "name": "Boulder Field",
+      "tier": "regular",
+      "set": null,
+      "x": 0.31032337359528045,
+      "y": 0.23941367430124225
+    },
+    {
+      "id": "ancestors_grove",
+      "name": "Ancestor's Grove",
+      "tier": "regular",
+      "set": null,
+      "x": 0.10665423834501807,
+      "y": 0.27651513004658385
+    },
+    {
+      "id": "kobos_market",
+      "name": "Kobo's Market",
+      "tier": "regular",
+      "set": null,
+      "x": 0.21424128404304163,
+      "y": 0.35008201669254657
+    },
+    {
+      "id": "headwaters_station",
+      "name": "Headwaters Station",
+      "tier": "regular",
+      "set": null,
+      "x": 0.20708955223880596,
+      "y": 0.42958511257763976
+    },
+    {
+      "id": "the_plummet",
+      "name": "The Plummet",
+      "tier": "regular",
+      "set": null,
+      "x": 0.02394277658035506,
+      "y": 0.44569774844720494
+    },
+    {
+      "id": "the_philosophers_garden",
+      "name": "The Philosopher's Garden",
+      "tier": "regular",
+      "set": null,
+      "x": 0.6321517318042357,
+      "y": 0.3371494953416149
+    },
+    {
+      "id": "the_high_basin",
+      "name": "The High Basin",
+      "tier": "regular",
+      "set": null,
+      "x": 0.8053483251315444,
+      "y": 0.3738269409937888
+    },
+    {
+      "id": "crossroads_station",
+      "name": "Crossroads Station",
+      "tier": "regular",
+      "set": null,
+      "x": 0.5569030135425169,
+      "y": 0.43318924689440996
+    },
+    {
+      "id": "the_furrow",
+      "name": "The Furrow",
+      "tier": "regular",
+      "set": null,
+      "x": 0.9253731627962483,
+      "y": 0.43276523680124224
+    },
+    {
+      "id": "greenbriar_knoll",
+      "name": "Greenbriar Knoll",
+      "tier": "regular",
+      "set": null,
+      "x": 0.36069650792363867,
+      "y": 0.5003958850931677
+    },
+    {
+      "id": "biological_outpost",
+      "name": "Biological Outpost",
+      "tier": "regular",
+      "set": null,
+      "x": 0.7251243875987494,
+      "y": 0.5141764363354038
+    },
+    {
+      "id": "terravore",
+      "name": "Terravore",
+      "tier": "regular",
+      "set": null,
+      "x": 0.8638059986171438,
+      "y": 0.5451296195652174
+    },
+    {
+      "id": "mound_of_the_navigator",
+      "name": "Mound of the Navigator",
+      "tier": "regular",
+      "set": null,
+      "x": 0.6943408055091972,
+      "y": 0.6136083074534161
+    },
+    {
+      "id": "the_concordant_ziggurats",
+      "name": "The Concordant Ziggurats",
+      "tier": "regular",
+      "set": null,
+      "x": 0.125621881057967,
+      "y": 0.6271768245341615
+    },
+    {
+      "id": "stoneweaver_bridge",
+      "name": "Stoneweaver Bridge",
+      "tier": "regular",
+      "set": null,
+      "x": 0.5491293437445341,
+      "y": 0.6297209239130435
+    },
+    {
+      "id": "michaels_bog",
+      "name": "Michael's Bog",
+      "tier": "regular",
+      "set": null,
+      "x": 0.6822139398375554,
+      "y": 0.6977755822981366
+    },
+    {
+      "id": "the_greenbridge",
+      "name": "The Greenbridge",
+      "tier": "regular",
+      "set": null,
+      "x": 0.7683457616549819,
+      "y": 0.6926873835403726
+    },
+    {
+      "id": "the_cypress_citadel",
+      "name": "The Cypress Citadel",
+      "tier": "regular",
+      "set": null,
+      "x": 0.7863806254828154,
+      "y": 0.7454774456521739
+    },
+    {
+      "id": "rings_of_the_moon",
+      "name": "Rings of the Moon",
+      "tier": "regular",
+      "set": null,
+      "x": 0.27425373134328357,
+      "y": 0.7456894604037267
+    },
+    {
+      "id": "the_frowning_gate",
+      "name": "The Frowning Gate",
+      "tier": "regular",
+      "set": null,
+      "x": 0.60416665717737,
+      "y": 0.7957234083850931
+    },
+    {
+      "id": "sunken_outpost",
+      "name": "Sunken Outpost",
+      "tier": "regular",
+      "set": null,
+      "x": 0.7527985359305767,
+      "y": 0.8271006599378882
+    },
+    {
+      "id": "archaeological_outpost",
+      "name": "Archaeological Outpost",
+      "tier": "regular",
+      "set": null,
+      "x": 0.15205223880597016,
+      "y": 0.7711304541925466
+    },
+    {
+      "id": "watchers_rock",
+      "name": "Watcher's Rock",
+      "tier": "regular",
+      "set": null,
+      "x": 0.23942785120722074,
+      "y": 0.9606658773291925
+    },
+    {
+      "id": "alluvial_ruins",
+      "name": "Alluvial Ruins",
+      "tier": "regular",
+      "set": null,
+      "x": 0.3961442691176685,
+      "y": 0.8296447399068323
+    },
+    {
+      "id": "bowl_of_the_sun",
+      "name": "Bowl of the Sun",
+      "tier": "regular",
+      "set": null,
+      "x": 0.5357587159569583,
+      "y": 0.8576298330745341
+    }
+  ],
+  "edges": [
+    {
+      "from": "northern_outpost",
+      "to": "atrox_mountain",
+      "terrain": "woods",
+      "vehicle_required": false
+    },
+    {
+      "from": "atrox_mountain",
+      "to": "golden_shore",
+      "terrain": "lakeshore",
+      "vehicle_required": false
+    },
+    {
+      "from": "golden_shore",
+      "to": "mount_nim",
+      "terrain": "lakeshore",
+      "vehicle_required": false
+    },
+    {
+      "from": "mount_nim",
+      "to": "northern_outpost",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "mount_nim",
+      "to": "the_fractured_wall",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_fractured_wall",
+      "to": "the_furrow",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "alluvial_ruins",
+      "to": "archaeological_outpost",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "bowl_of_the_sun",
+      "to": "tumbledown",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "tumbledown",
+      "to": "watchers_rock",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "bowl_of_the_sun",
+      "to": "the_frowning_gate",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_plummet",
+      "to": "ancestors_grove",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "ancestors_grove",
+      "to": "kobos_market",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "lone_tree_station",
+      "to": "atrox_mountain",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "mount_nim",
+      "to": "white_sky",
+      "terrain": "mountain-pass",
+      "vehicle_required": false
+    },
+    {
+      "from": "lone_tree_station",
+      "to": "white_sky",
+      "terrain": "lakeshore",
+      "vehicle_required": false
+    },
+    {
+      "from": "lone_tree_station",
+      "to": "ancestors_grove",
+      "terrain": "old-growth",
+      "vehicle_required": false
+    },
+    {
+      "from": "ancestors_grove",
+      "to": "boulder_field",
+      "terrain": "woods",
+      "vehicle_required": false
+    },
+    {
+      "from": "boulder_field",
+      "to": "lone_tree_station",
+      "terrain": "woods",
+      "vehicle_required": false
+    },
+    {
+      "from": "boulder_field",
+      "to": "white_sky",
+      "terrain": "woods",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_philosophers_garden",
+      "to": "the_fractured_wall",
+      "terrain": "woods",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_plummet",
+      "to": "kobos_market",
+      "terrain": "lakeshore",
+      "vehicle_required": false
+    },
+    {
+      "from": "kobos_market",
+      "to": "spire",
+      "terrain": "lakeshore",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_fractured_wall",
+      "to": "the_high_basin",
+      "terrain": "lakeshore",
+      "vehicle_required": false
+    },
+    {
+      "from": "watchers_rock",
+      "to": "archaeological_outpost",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "alluvial_ruins",
+      "to": "bowl_of_the_sun",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "alluvial_ruins",
+      "to": "the_frowning_gate",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "archaeological_outpost",
+      "to": "rings_of_the_moon",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "rings_of_the_moon",
+      "to": "meadow",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_concordant_ziggurats",
+      "to": "the_plummet",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "stoneweaver_bridge",
+      "to": "mound_of_the_navigator",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "terravore",
+      "to": "the_furrow",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "boulder_field",
+      "to": "kobos_market",
+      "terrain": "grassland",
+      "vehicle_required": false
+    },
+    {
+      "from": "spire",
+      "to": "the_philosophers_garden",
+      "terrain": "old-growth",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_philosophers_garden",
+      "to": "branch",
+      "terrain": "old-growth",
+      "vehicle_required": false
+    },
+    {
+      "from": "branch",
+      "to": "the_high_basin",
+      "terrain": "old-growth",
+      "vehicle_required": false
+    },
+    {
+      "from": "branch",
+      "to": "crossroads_station",
+      "terrain": "old-growth",
+      "vehicle_required": false
+    },
+    {
+      "from": "crossroads_station",
+      "to": "biological_outpost",
+      "terrain": "old-growth",
+      "vehicle_required": false
+    },
+    {
+      "from": "terravore",
+      "to": "mound_of_the_navigator",
+      "terrain": "old-growth",
+      "vehicle_required": false
+    },
+    {
+      "from": "spire",
+      "to": "crossroads_station",
+      "terrain": "grassland",
+      "vehicle_required": false
+    },
+    {
+      "from": "greenbriar_knoll",
+      "to": "meadow",
+      "terrain": "grassland",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_concordant_ziggurats",
+      "to": "meadow",
+      "terrain": "grassland",
+      "vehicle_required": false
+    },
+    {
+      "from": "meadow",
+      "to": "stoneweaver_bridge",
+      "terrain": "grassland",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_concordant_ziggurats",
+      "to": "archaeological_outpost",
+      "terrain": "grassland",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_frowning_gate",
+      "to": "sunken_outpost",
+      "terrain": "swamp",
+      "vehicle_required": false
+    },
+    {
+      "from": "sunken_outpost",
+      "to": "the_greenbridge",
+      "terrain": "swamp",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_greenbridge",
+      "to": "mound_of_the_navigator",
+      "terrain": "swamp",
+      "vehicle_required": false
+    },
+    {
+      "from": "the_frowning_gate",
+      "to": "michaels_bog",
+      "terrain": "swamp",
+      "vehicle_required": false
+    },
+    {
+      "from": "michaels_bog",
+      "to": "the_cypress_citadel",
+      "terrain": "swamp",
+      "vehicle_required": false
+    },
+    {
+      "from": "michaels_bog",
+      "to": "sunken_outpost",
+      "terrain": "swamp",
+      "vehicle_required": false
+    },
+    {
+      "from": "greenbriar_knoll",
+      "to": "stoneweaver_bridge",
+      "terrain": "ravine",
+      "vehicle_required": false
+    },
+    {
+      "from": "northern_outpost",
+      "to": "golden_shore",
+      "terrain": "woods",
+      "vehicle_required": false
+    },
+    {
+      "from": "spire",
+      "to": "greenbriar_knoll",
+      "terrain": "woods",
+      "vehicle_required": false
+    },
+    {
+      "from": "biological_outpost",
+      "to": "mound_of_the_navigator",
+      "terrain": "woods",
+      "vehicle_required": false
+    },
+    {
+      "from": "white_sky",
+      "to": "spire",
+      "terrain": "river",
+      "vehicle_required": true
+    },
+    {
+      "from": "spire",
+      "to": "stoneweaver_bridge",
+      "terrain": "river",
+      "vehicle_required": true
+    },
+    {
+      "from": "the_high_basin",
+      "to": "stoneweaver_bridge",
+      "terrain": "river",
+      "vehicle_required": true
+    },
+    {
+      "from": "stoneweaver_bridge",
+      "to": "alluvial_ruins",
+      "terrain": "river",
+      "vehicle_required": true
+    },
+    {
+      "from": "alluvial_ruins",
+      "to": "tumbledown",
+      "terrain": "river",
+      "vehicle_required": true
+    },
+    {
+      "from": "rings_of_the_moon",
+      "to": "alluvial_ruins",
+      "terrain": "river",
+      "vehicle_required": true
+    },
+    {
+      "from": "rings_of_the_moon",
+      "to": "the_concordant_ziggurats",
+      "terrain": "river",
+      "vehicle_required": true
+    },
+    {
+      "from": "the_concordant_ziggurats",
+      "to": "headwaters_station",
+      "terrain": "river",
+      "vehicle_required": true
+    }
+  ]
+}
