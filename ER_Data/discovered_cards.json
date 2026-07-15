@@ -1,9 +1,10 @@
 [
   {
+    "cardType": "path",
+    "quantity": 3,
     "name": "Prowling Wolhund",
     "keywords1": "Being / Predator / Mammal",
     "keywords2": "",
-    "terrain": "woods",
     "placement": "within_reach",
     "presence": 2,
     "harm": 4,
@@ -14,23 +15,24 @@
     "condition1": "If there is another predator in play, this predator comes into play exhausted.",
     "condition2": "",
     "tests": [],
+    "clear": "",
     "challenge": {
       "sun": "Ready another Prowling Wolhund",
       "crest": "If you have 3 or more fatigue, exhaust this being.  Suffer 1 injury",
       "mountain": ""
     },
     "deck": {
-      "artist": "",
       "set": "woods",
       "number": 3,
       "copyright": "©2026 Bugman LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 3,
     "name": "Sitka Buck",
-    "keywords1": "Being / Prey/ Mammal",
+    "keywords1": "Being / Prey / Mammal",
     "keywords2": "",
-    "terrain": "woods",
     "placement": "within_reach",
     "presence": 1,
     "harm": 3,
@@ -41,23 +43,24 @@
     "condition1": "If there is another predator in play, this predator comes into play exhausted.",
     "condition2": "",
     "tests": [],
+    "clear": "",
     "challenge": {
       "sun": "If there is another active Sitka Buck, exhaust this being.  Add 2 {harm} to both this and the other Sitka Buck.",
       "crest": "If there is an active Sitka Doe, the buck charges.  Suffer 1 injury.",
       "mountain": "If there is another active predator, exhaust it. Add 2 {harm} to it, then add {harm} to this being equal to that predator's presence."
     },
     "deck": {
-      "artist": "",
       "set": "woods",
       "number": 6,
       "copyright": "©2026 Bugman LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Sitka Doe",
-    "keywords1": "Being / Prey/ Mammal",
+    "keywords1": "Being / Prey / Mammal",
     "keywords2": "",
-    "terrain": "woods",
     "placement": "within_reach",
     "presence": 1,
     "harm": 2,
@@ -78,19 +81,21 @@
         "fail": ""
       }
     ],
+    "clear": "",
     "challenge": {
       "sun": "If there are 1 or more Sitka Bucks in play, they are drawn to the doe. Move each Sitka Buck within reach.",
       "crest": "",
       "mountain": "If there is an active predator, exhaust it. Add {harm} to this being equal to that predator's presence."
     },
     "deck": {
-      "artist": "",
       "set": "woods",
       "number": 7,
       "copyright": "©2026 Bugman LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Caustic Mulcher",
     "keywords1": "Being / Biomeld",
     "keywords2": "",
@@ -127,10 +132,11 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 2,
     "name": "Sunberry Bramble",
     "keywords1": "Feature / Flora / Food",
     "keywords2": "",
-    "terrain": "woods",
     "placement": "within_reach",
     "presence": 1,
     "harm": 2,
@@ -151,23 +157,24 @@
         "fail": ""
       }
     ],
+    "clear": "",
     "challenge": {
       "sun": "",
       "crest": "",
       "mountain": "If there is an active prey, exhaust it. {then} Add {progress} to it, and {harm} to this feature, both equal to that prey's presence."
     },
     "deck": {
-      "artist": "",
       "set": "woods",
       "number": 9,
       "copyright": "©2026 Bugman LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 2,
     "name": "Overgrown Thicket",
     "keywords1": "Feature / Flora / Food",
     "keywords2": "Obstacle",
-    "terrain": "woods",
     "placement": "on_the_way",
     "presence": 1,
     "harm": 3,
@@ -188,23 +195,24 @@
         "fail": ""
       }
     ],
+    "clear": "",
     "challenge": {
       "sun": "",
       "crest": "",
       "mountain": "Discard one {progress} from this feature. {then} It fatigues you."
     },
     "deck": {
-      "artist": "",
       "set": "woods",
       "number": 10,
       "copyright": "©2026 Bugman LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Lutrinal Holt",
     "keywords1": "Feature / Lair / Water",
     "keywords2": "",
-    "terrain": "lakeshore",
     "placement": "on_the_way",
     "presence": 2,
     "harm": 4,
@@ -225,23 +233,24 @@
         "fail": "Clear {progress}: Shuffle a Romping Lutrinal into the path deck for each lure on this feature."
       }
     ],
+    "clear": "",
     "challenge": {
       "sun": "",
       "crest": "",
       "mountain": "Exhaust this feature. {then} Search the path deck and discard for a Romping Lutrinal and put into a play."
     },
     "deck": {
-      "artist": "",
       "set": "lakeshore",
       "number": 1,
       "copyright": "©2026 BUGMAN LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 4,
     "name": "Romping Lutrinal",
     "keywords1": "Being / Predator / Prey / Mammal",
     "keywords2": "Ambush",
-    "terrain": "lakeshore",
     "placement": "within_reach",
     "presence": 1,
     "harm": 2,
@@ -252,21 +261,23 @@
     "condition1": "",
     "condition2": "",
     "tests": [],
+    "clear": "",
     "challenge": {
       "sun": "If there is another Romping Lutrinal in play, it frolicks amongst the reeds. {then} Move it within reach.",
       "crest": "If there are other active Romping Lutrinals, exhaust each of them and this being. {then} Suffer 1 injury.",
       "mountain": "If there is an active predator other than a Romping Lutrinal, exhaust it. {then} Add {harm} equal to its presence to this being."
     },
     "deck": {
-      "artist": "",
       "set": "lakeshore",
       "number": 2,
       "copyright": "©2026 BUGMAN LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Carnivorous Naiad",
-    "keywords1": "Feature / Predator / Flora / Mammal",
+    "keywords1": "Feature / Predator / Flora / Water",
     "keywords2": "",
     "placement": "on_the_way",
     "presence": 2,
@@ -301,10 +312,11 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 2,
     "name": "Fresh Blue Kelpweed",
     "keywords1": "Feature / Flora / Water",
     "keywords2": "",
-    "terrain": "lakeshore",
     "placement": "within_reach",
     "presence": 0,
     "harm": 2,
@@ -325,30 +337,31 @@
         "fail": ""
       }
     ],
+    "clear": "",
     "challenge": {
       "sun": "",
       "crest": "",
       "mountain": "If there is a Romping Lutrinal within reach, it escapes through the weeds. {then} Move it along the way."
     },
     "deck": {
-      "artist": "",
       "set": "lakeshore",
       "number": 7,
       "copyright": "©2026 BUGMAN LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 2,
     "name": "Tidewater Muckets",
     "keywords1": "Being / Prey / Water / Food",
     "keywords2": "",
-    "terrain": "lakeshore",
     "placement": "within_reach",
     "presence": 0,
     "harm": 2,
     "progress": 3,
-    "artwork": "ER_Art/fresh_blue_kelpweed.png",
+    "artwork": "ER_Art/tidewater_muckets.png",
     "topBleed": 0,
-    "frameHeight": 840,
+    "frameHeight": 680,
     "condition1": "",
     "condition2": "",
     "tests": [
@@ -362,19 +375,21 @@
         "fail": ""
       }
     ],
+    "clear": "",
     "challenge": {
       "sun": "If there is an exhausted predator, ready it. {then} Exhaust this being.",
       "crest": "",
       "mountain": "If there is an active predator, exhaust it. {then} Add {harm} to this being equal to that predator's presence."
     },
     "deck": {
-      "artist": "",
       "set": "lakeshore",
       "number": 9,
       "copyright": "©2026 BUGMAN LLC"
     }
   },
   {
+    "cardType": "path",
+    "quantity": 2,
     "name": "Tributary Stream",
     "keywords1": "Feature / Water / Obstacle",
     "keywords2": "Obstacle",
@@ -420,6 +435,8 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Hy Pimpot, Chef",
     "keywords1": "Being / Human / Ranger",
     "keywords2": "Friendly",
@@ -456,6 +473,8 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "The Bubble",
     "keywords1": "Feature / Water / Structure",
     "keywords2": "",
@@ -492,6 +511,8 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Ar Tel, Angler",
     "keywords1": "Being / Human / Villager",
     "keywords2": "Friendly",
@@ -528,6 +549,8 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Vira, Lake Guide",
     "keywords1": "Being / Human / Villager",
     "keywords2": "Friendly",
@@ -564,6 +587,8 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Elder Murtok Gral",
     "keywords1": "Being / Human / Villager",
     "keywords2": "Friendly",
@@ -600,6 +625,8 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Oura Vos, Traveler",
     "keywords1": "Being / Human / Villager",
     "keywords2": "Friendly",
@@ -636,8 +663,10 @@
     }
   },
   {
+    "cardType": "path",
+    "quantity": 1,
     "name": "Calypsa, Ranger Mentor",
-    "keywords1": "Being / Human / Villager",
+    "keywords1": "Being / Human / Ranger",
     "keywords2": "Friendly",
     "placement": "within_reach",
     "presence": 2,
@@ -694,6 +723,34 @@
     "deck": {
       "set": "valley",
       "number": 2,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Quiet",
+    "keywords1": "Being / Predator / Mammal",
+    "keywords2": "Ambush",
+    "placement": "within_reach",
+    "presence": 3,
+    "harm": 20,
+    "progress": 20,
+    "artwork": "ER_Art/Quiet.png",
+    "topBleed": 0,
+    "frameHeight": 820,
+    "condition1": "",
+    "condition2": "",
+    "tests": [],
+    "clear": "{book} 52",
+    "challenge": {
+      "sun": "If there is another active predator, Quiet defends her hunting ground. {then} add 3 {harm} to that predator and 1 {harm} to this being.",
+      "crest": "Sufer 1 injury.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "valley",
+      "number": 13,
       "copyright": "©2026 BUGMAN LLC"
     }
   }

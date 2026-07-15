@@ -94,8 +94,21 @@ body {
 .stage { display: flex; align-items: flex-start; justify-content: center; gap: 10px; padding: 20px 10px 6px; }
 .viewport { width: min(380px, 86vw); overflow: hidden; touch-action: pan-y; }
 .track { display: flex; align-items: flex-start; will-change: transform; transition: transform 0.28s cubic-bezier(.22,.61,.36,1); }
-.slide { flex: 0 0 auto; width: var(--slide-w, 360px); display: flex; justify-content: center; padding: 0 2px; }
+.slide { flex: 0 0 auto; width: var(--slide-w, 360px); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 0 2px; }
 .slide.empty { color: var(--text-dim); font-size: 14px; padding: 60px 20px; text-align: center; line-height: 1.5; }
+
+.qty-badge {
+  display: inline-block;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  color: var(--text-dim);
+  border-radius: 999px;
+  padding: 3px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
 
 .nav {
   flex: 0 0 auto; align-self: center;
@@ -542,6 +555,55 @@ body.map-mode #mapStage {
 #mvRoute .mv-leg { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
 #mvRoute .mv-rt-note { font-size: 12px; color: var(--text-dim, #948a75); line-height: 1.4; }
 .mv-check { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-dim, #948a75); cursor: pointer; }
+
+/* ============================================================
+   SINGLE / GRID display toggle + card modal + TESTS view
+   ============================================================ */
+.viewtoggle { display: inline-flex; border: 1px solid var(--panel-line); border-radius: 6px; overflow: hidden; }
+.viewtoggle button { background: #1d1a15; color: var(--text); border: none; padding: 6px 12px; font-size: 13px; font-family: inherit; cursor: pointer; }
+.viewtoggle button + button { border-left: 1px solid var(--panel-line); }
+.viewtoggle button.active { background: var(--accent); color: #1d1a15; font-weight: 600; }
+body.map-mode .viewtoggle, body.tests-mode .viewtoggle { display: none; }
+
+#gridStage, #testsStage { display: none; }
+body.view-grid:not(.map-mode):not(.tests-mode) .stage,
+body.view-grid:not(.map-mode):not(.tests-mode) .counter { display: none; }
+body.view-grid:not(.map-mode):not(.tests-mode) #gridStage { display: block; }
+body.map-mode #gridStage, body.map-mode #testsStage,
+body.tests-mode #gridStage, body.tests-mode #mapStage,
+body.tests-mode .stage, body.tests-mode .counter, body.tests-mode #subchips { display: none; }
+body.tests-mode #testsStage { display: block; }
+
+#gridStage { max-width: 1000px; margin: 0 auto; }
+.grid-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; align-items: start; padding: 14px 12px 40px; }
+.grid-cell { cursor: pointer; transition: transform .1s; }
+.grid-cell:hover { transform: translateY(-2px); }
+.grid-empty { color: var(--text-dim); text-align: center; padding: 50px 20px; font-size: 14px; }
+
+/* ---- quantity stack (grid view): thin "card top" slivers peeking
+   above the real card, one per extra copy, so it reads as a small
+   pile of identical cards with the front one fully visible ---- */
+.card-stack { position: relative; }
+.stack-shim {
+  position: absolute;
+  left: 0; right: 0;
+  height: 26px;
+  background: var(--parchment);
+  border: 1px solid var(--parchment-edge);
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.35);
+}
+
+#cardModal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px; }
+#cardModal.show { display: flex; }
+#cardModalInner { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#cardModalCard { cursor: pointer; }
+
+#testsStage { max-width: 760px; margin: 0 auto; padding: 6px 12px 40px; }
+#testsCount { color: var(--text-dim); font-size: 13px; padding: 8px 2px; }
+.test-row { background: var(--parchment); color: var(--ink); border: 1px solid var(--parchment-edge); border-radius: 8px; padding: 10px 12px; margin-bottom: 9px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 15px; }
+.test-row .test-card-name { font-weight: 700; font-size: 0.85em; letter-spacing: 0.02em; margin-bottom: 3px; color: #7a5a2a; }
+
 </style>
 </head>
 <body>
@@ -550,6 +612,10 @@ body.map-mode #mapStage {
   <div class="titlebar">
     <h1>ER Reader</h1>
     <div class="top-right">
+      <div class="viewtoggle" id="viewToggle">
+        <button data-view="single" class="active">Single</button>
+        <button data-view="grid">Grid</button>
+      </div>
       <button id="glowToggle" class="glow-toggle on" aria-pressed="true">&#10022; Glow</button>
       <span class="status" id="status">loading&hellip;</span>
     </div>
@@ -560,6 +626,7 @@ body.map-mode #mapStage {
     <button data-mode="locations">Locations</button>
     <button data-mode="decks">Decks</button>
     <button data-mode="map">Map</button>
+    <button data-mode="tests">Tests</button>
   </div>
   <div class="subchips" id="subchips"></div>
 </div>
@@ -572,6 +639,10 @@ body.map-mode #mapStage {
   <button class="nav" id="next" aria-label="Next">&rsaquo;</button>
 </div>
 <div class="counter" id="counter">&nbsp;</div>
+
+<div id="gridStage"><div class="grid-inner" id="gridInner"></div></div>
+<div id="testsStage"><div id="testsCount"></div><div id="testsInner"></div></div>
+<div id="cardModal"><div id="cardModalInner"><div class="qty-badge" id="cardModalQty"></div><div id="cardModalCard" class="card"></div></div></div>
 
 <!-- ============ MAP MODE surface (hidden unless body.map-mode) ============ -->
 <div id="mapStage">
@@ -850,11 +921,13 @@ let chip = "All";    /* active sub-chip */
 let items = [];      /* current filtered + sorted list */
 let index = 0;       /* current slide */
 let slideW = 360;    /* px width of one slide (set on layout) */
+let viewLayout = "single";  /* "single" | "grid" */
 
 /* ---- small helpers ---- */
 function typeOf(c){ return String(c.keywords1 || "").split("/")[0].trim().toLowerCase(); }
 function num(c){ return (c.deck && c.deck.number) ? c.deck.number : 0; }
 function setOf(c){ return (c.deck && c.deck.set) ? c.deck.set : ""; }
+function qtyOf(c){ var q = c.quantity; return (q == null || q === "") ? 1 : q; }
 function distinct(arr){ return arr.filter(function(v,i){ return arr.indexOf(v) === i; }); }
 function clamp(n,lo,hi){ return Math.max(lo, Math.min(hi, n)); }
 
@@ -914,6 +987,9 @@ function renderTrack(){
   }
   items.forEach(function(c){
     var slide = document.createElement("div"); slide.className = "slide";
+    var qtyBadge = document.createElement("div"); qtyBadge.className = "qty-badge";
+    qtyBadge.textContent = "Qty \u00d7" + qtyOf(c);
+    slide.appendChild(qtyBadge);
     var card  = document.createElement("div"); card.className = "card";
     card.innerHTML = renderCard(c);
     if (c.topBleed    != null && c.topBleed    !== "") card.style.setProperty("--top-bleed-px", c.topBleed);
@@ -962,7 +1038,7 @@ function refresh(resetChip){
   items = r.items;
   index = clamp(index, 0, Math.max(0, items.length - 1));
   renderChips(r.chips);
-  renderTrack();
+  renderActive();
   updateCounter();
 }
 
@@ -974,12 +1050,14 @@ document.querySelectorAll(".modes button").forEach(function(btn){
     mode = btn.dataset.mode;
     index = 0;
     if (mode === "map"){ enterMapMode(); }
-    else { exitMapMode(); refresh(true); }
+    else if (mode === "tests"){ enterTestsMode(); }
+    else { document.body.classList.remove("map-mode","tests-mode"); refresh(true); }
   });
 });
 
-function enterMapMode(){ document.body.classList.add("map-mode"); MapView.ensureLoaded(); }
+function enterMapMode(){ document.body.classList.remove("tests-mode"); document.body.classList.add("map-mode"); MapView.ensureLoaded(); }
 function exitMapMode(){ document.body.classList.remove("map-mode"); }
+function enterTestsMode(){ document.body.classList.remove("map-mode"); document.body.classList.add("tests-mode"); renderTests(); }
 
 /* ---- arrows + keyboard ---- */
 document.getElementById("prev").addEventListener("click", function(){ goTo(index - 1); });
@@ -1032,6 +1110,85 @@ window.addEventListener("keydown", function(e){
 window.addEventListener("resize", layout);
 
 /* ---- boot: fetch the file; if blocked (file://) show a picker ---- */
+function renderActive(){
+  if (viewLayout === "grid") renderGrid(); else renderTrack();
+}
+function setViewLayout(v){
+  viewLayout = v;
+  document.body.classList.toggle("view-grid", v === "grid");
+  document.querySelectorAll("#viewToggle button").forEach(function(b){ b.classList.toggle("active", b.dataset.view === v); });
+  if (mode !== "map" && mode !== "tests") renderActive();
+}
+function renderGrid(){
+  var g = document.getElementById("gridInner");
+  g.innerHTML = "";
+  if (!items.length){ g.innerHTML = '<div class="grid-empty">No cards match this view yet.</div>'; return; }
+  var SHIM_STEP = 8;   /* px each extra copy's sliver peeks above the one in front */
+  var SHIM_MAX  = 5;   /* stop adding slivers past this many extra copies */
+  items.forEach(function(c, i){
+    var cell = document.createElement("div"); cell.className = "grid-cell"; cell.dataset.i = i;
+    var stack = document.createElement("div"); stack.className = "card-stack";
+    var shimCount = Math.min(Math.max(qtyOf(c) - 1, 0), SHIM_MAX);
+    if (shimCount > 0) stack.style.paddingTop = (shimCount * SHIM_STEP) + "px";
+    for (var s = 0; s < shimCount; s++){
+      var shim = document.createElement("div"); shim.className = "stack-shim";
+      shim.style.top = (s * SHIM_STEP) + "px";
+      stack.appendChild(shim);
+    }
+    var card = document.createElement("div"); card.className = "card";
+    card.innerHTML = renderCard(c);
+    if (c.topBleed != null && c.topBleed !== "") card.style.setProperty("--top-bleed-px", c.topBleed);
+    if (c.frameHeight != null && c.frameHeight !== "") card.style.setProperty("--frame-height-px", c.frameHeight);
+    stack.appendChild(card);
+    cell.appendChild(stack);
+    cell.addEventListener("click", function(){ expandCard(i); });
+    g.appendChild(cell);
+  });
+  layoutGrid();
+}
+function layoutGrid(){
+  var first = document.querySelector("#gridInner .grid-cell");
+  if (!first) return;
+  var w = first.clientWidth;
+  document.querySelectorAll("#gridInner .grid-cell .card").forEach(function(card){ card.style.fontSize = (w / 21) + "px"; });
+}
+function expandCard(i){
+  var c = items[i]; if (!c) return;
+  var qtyEl = document.getElementById("cardModalQty");
+  if (qtyEl) qtyEl.textContent = "Qty \u00d7" + qtyOf(c);
+  var inner = document.getElementById("cardModalCard");
+  inner.innerHTML = renderCard(c);
+  inner.style.removeProperty("--top-bleed-px"); inner.style.removeProperty("--frame-height-px");
+  if (c.topBleed != null && c.topBleed !== "") inner.style.setProperty("--top-bleed-px", c.topBleed);
+  if (c.frameHeight != null && c.frameHeight !== "") inner.style.setProperty("--frame-height-px", c.frameHeight);
+  var w = Math.min(380, window.innerWidth * 0.86);
+  inner.style.fontSize = (w / 21) + "px";
+  document.getElementById("cardModal").classList.add("show");
+}
+(function(){
+  var modal = document.getElementById("cardModal");
+  if (modal) modal.addEventListener("click", function(){ modal.classList.remove("show"); });
+})();
+function renderTests(){
+  var host = document.getElementById("testsInner");
+  var rows = []; var count = 0;
+  ALL.forEach(function(c){
+    (c.tests || []).forEach(function(t){
+      count++;
+      rows.push('<div class="test-row"><div class="test-card-name">' + escapeHTML(c.name || "Untitled") +
+                '</div><div class="rules-block test-line">' + renderTest(t) + '</div></div>');
+    });
+  });
+  document.getElementById("testsCount").textContent = count + " tests across " + ALL.length + " cards";
+  host.innerHTML = rows.length ? rows.join("") : '<div class="grid-empty">No tests found in this data.</div>';
+}
+document.querySelectorAll("#viewToggle button").forEach(function(b){
+  b.addEventListener("click", function(){ setViewLayout(b.dataset.view); });
+});
+window.addEventListener("resize", function(){
+  if (document.body.classList.contains("view-grid") && mode !== "map" && mode !== "tests") layoutGrid();
+});
+
 function boot(){
   document.querySelector('.modes button[data-mode="terrain"]').classList.add("active");
   refresh(true);
