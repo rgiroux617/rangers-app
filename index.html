@@ -4,36 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Earthborne Rangers — Reader</title>
+<link rel="stylesheet" href="card_style.css">
 <style>
-:root {
-  /* ---- Aspect colors -------------------------------------- */
-  --awa: #2f7d3b;
-  --fit: #b3282d;
-  --foc: #2b6f9e;
-  --spi: #a97b0e;
-
-  /* ---- Card surface & stat squares ------------------------ */
-  --parchment: #efe4cd;
-  --parchment-edge: #d9c9a8;
-  --ink: #33291c;
-  --presence: #6a3d7c;   /* purple square */
-  --harm: #b3282d;       /* red square    */
-  --progress: #3a93b5;   /* blue square   */
-
-  /* ---- Challenge bands ------------------------------------ */
-  --band-sun-a: #f2b52e;
-  --band-sun-b: #e88a1a;
-  --band-crest: #b3282d;
-  --band-mountain: #1f4e79;
-
-  /* ---- Builder chrome ------------------------------------- */
-  --bg: #23201b;
-  --panel: #2d2922;
-  --panel-line: #4a4335;
-  --text: #d8d0c0;
-  --text-dim: #948a75;
-  --accent: #c9a44c;
-}
+/* Card color variables now live in card_style.css, shared with card_builder.html. */
 
 
 /* ============================================================
@@ -92,7 +65,16 @@ body {
 
 /* ---- swipe stage ---- */
 .stage { display: flex; align-items: flex-start; justify-content: center; gap: 10px; padding: 20px 10px 6px; }
-.viewport { width: min(380px, 86vw); overflow: hidden; touch-action: pan-y; }
+/* Viewport is wide enough for a full-physical-scale LANDSCAPE card on
+   desktop (532px = 380px x 3.5/2.5). Portrait cards stay capped at 380px
+   and center in the slide, so both orientations share the same 380px
+   short edge on desktop — true physical-scale parity. On mobile (86vw)
+   everything simply fits the screen. */
+.viewport { width: min(532px, 86vw); overflow: hidden; touch-action: pan-y; }
+.slide .card { width: min(380px, 100%); }
+/* Landscape Location cards fill the slide — overrides the shared
+   stylesheet's 140% rule (this selector is more specific). */
+.slide .card:has(> .tpl-location) { width: 100%; }
 .track { display: flex; align-items: flex-start; will-change: transform; transition: transform 0.28s cubic-bezier(.22,.61,.36,1); }
 .slide { flex: 0 0 auto; width: var(--slide-w, 360px); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 0 2px; }
 .slide.empty { color: var(--text-dim); font-size: 14px; padding: 60px 20px; text-align: center; line-height: 1.5; }
@@ -131,338 +113,9 @@ body {
    All internal sizes use em so the whole card scales from one
    font-size set on .card (done in JS from the card's width).
    ============================================================ */
-.card {
-  position: relative;
-  isolation: isolate;   /* keep each card's internal layers self-contained */
-  background: var(--parchment);
-  border-radius: 0.9em;
-  overflow: hidden;
-  box-shadow: 0 3px 14px rgba(0,0,0,0.5);
-  border: 1px solid var(--parchment-edge);
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  color: var(--ink);
-
-  /* ---- ART TEMPLATE GEOMETRY (measured from Wolhound.png) ----
-     All in em; 1em = card width / 21. Tune here if art changes. */
-  --header-h: 3.4em;      /* header band height; art starts here */
-  --badge-cx: 2.5em;      /* terrain badge center, from left edge */
-  --badge-size: 3em;      /* terrain badge diameter */
-  --badge-top: 0.4em;     /* badge inset from card top */
-  --notch-r: 1.34em;      /* radius of the art's semicircle cutout */
-  --notch-depth: 1.77em;  /* how deep the bottom-right notches cut into the art */
-  --stat-size: 2.16em;    /* squares fill the notch width exactly */
-  --stat-gap: 0.38em;     /* the measured gap between the two notches */
-  --stat-right: 1.49em;   /* squares flush with the notch right edge */
-
-  /* ---- PER-CARD ART BLEED (entered in the form, in raw-PNG px) ----
-     The raw art PNGs are a FIXED width, so one constant converts px to
-     the card's em units (em = width/21, art drawn at full card width):
-        em_per_px = 21 / 1255 = 0.016733
-     JS overwrites --top-bleed-px / --frame-height-px per card; the
-     defaults below are just placeholders so the card renders standalone. */
-  --art-em-per-px: 0.016733;   /* 21 / 1255  — change only if PNG width changes */
-  --top-bleed-px: 108;         /* placeholder; set per-card by JS */
-  --frame-height-px: 597;      /* placeholder; set per-card by JS */
-  --frame-overlap: 0em;        /* nudge: how far the frame line rides UP into the header */
-
-  /* derived (don't edit — computed from the two px inputs above) */
-  --top-bleed:    calc(var(--top-bleed-px)    * var(--art-em-per-px) * 1em);
-  --frame-height: calc(var(--frame-height-px) * var(--art-em-per-px) * 1em);
-  --frame-top:    calc(var(--header-h) - var(--frame-overlap));  /* y of the flat frame top line */
-}
-
-/* ----- Header band ----- */
-/* The parchment banner is a separate layer BENEATH the art, so the artwork's
-   upward bleed rides OVER the banner and stays visible. The header element
-   itself is transparent and sits ABOVE the art, keeping the title, keywords,
-   badge and presence square legible on top of any bleed. */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: var(--header-h);
-  background: linear-gradient(180deg, #f3ead6, #e9dcc0);
-  border-bottom: 1px solid var(--parchment-edge);
-  z-index: 1;            /* below the art (z-index 2) */
-}
-.card-header {
-  position: relative;
-  z-index: 3;            /* title/keywords/presence stay above the art bleed */
-  height: var(--header-h);
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  /* left padding clears the absolutely-positioned terrain badge;
-     top padding gives the title breathing room */
-  padding: 0.3em 0.7em 0 4.6em;
-  background: transparent; /* banner is now .card::before, beneath the art */
-}
-/* Terrain badge: sits in the header band, next to the title */
-.terrain-badge {
-  position: absolute;
-  left: calc(var(--badge-cx) - var(--badge-size) / 2);
-  top: var(--badge-top);
-  width: var(--badge-size);
-  height: var(--badge-size);
-  z-index: 4;
-}
-.terrain-badge img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
-}
-/* Fallback circle, used only if no icon file is mapped */
-.terrain-badge .terrain-circle {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #2f7d3b;
-  border: 0.14em solid #f7f1e2;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #f7f1e2;
-}
-.terrain-badge .terrain-letter {
-  font-weight: 700;
-  font-size: 1.1em;
-  letter-spacing: 0.02em;
-}
-/* Placement arrow: sits inside the semicircle notch cut from the
-   artwork, just below the header band.
-   .down = Within Reach, .up = On the Way */
-.placement-arrow {
-  position: absolute;
-  left: var(--badge-cx);
-  transform: translateX(-50%);
-  /* vertically centered in the semicircle cutout (arrow is 0.7em tall) */
-  top: calc(var(--frame-top) + (var(--notch-r) - 0.7em) / 2 - 0.15em);
-  width: 0; height: 0;
-  border-left: 0.55em solid transparent;
-  border-right: 0.55em solid transparent;
-  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3));
-  z-index: 4;
-}
-.placement-arrow.down { border-top: 0.7em solid #e8a020; }
-.placement-arrow.up { border-bottom: 0.7em solid #e8a020; }
-.card-title { flex: 1 1 auto; min-width: 0; padding-top: 0.1em; }
-.card-title .name {
-  font-weight: 700;
-  font-size: 1.15em;
-  line-height: 1.1;
-}
-.card-title .keywords {
-  font-size: 0.72em;
-  font-style: italic;
-  font-weight: 600;
-  opacity: 0.85;
-  margin-top: 0.15em;
-}
-.stat-square {
-  flex: 0 0 auto;
-  width: var(--stat-size, 1.7em);
-  height: var(--stat-size, 1.7em);
-  border-radius: 0.25em;
-  border: 0.09em solid #d9b45c; /* thin gold band */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-weight: 700;
-  font-size: 1em;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.35);
-}
-/* The numeral is scaled up via an inner span so the square's own
-   em-based dimensions stay untouched */
-.stat-square span { font-size: 1.4em; }
-.stat-square.presence { background: var(--presence); }
-.stat-square.harm { background: var(--harm); }
-.stat-square.progress { background: var(--progress); }
-
-/* VIEWER ONLY: enlarge just the harm/progress boxes (and their numerals, so
-   the digit stays proportional). Presence is untouched. Adjust --stat-boost
-   above to change the amount. */
-.art-stats .stat-square { width: calc(var(--stat-size) * var(--stat-boost)); height: calc(var(--stat-size) * var(--stat-boost)); }
-.art-stats .stat-square span { font-size: calc(1.4em * var(--stat-boost)); }
-
-/* ----- Artwork ----- */
-/* The art image sets its own height (fixed width, edge to edge).
-   Negative top margin lets art overflow the frame line and
-   overlap the header band, as the template intends. */
-.card-art {
-  position: relative;
-  z-index: 2;   /* art (incl. its upward bleed) sits ABOVE the header banner */
-}
-.card-art img {
-  width: 100%;
-  height: auto;
-  display: block;
-  /* Pull the image up by exactly the top bleed so the flat frame line
-     lands at --frame-top. Whatever bleeds ABOVE the line now rides UP over
-     the header banner (a lower layer) and stays visible, while the
-     title-to-frame distance stays fixed no matter how tall the bleed is. */
-  margin-top: calc(-1 * (var(--top-bleed) + var(--frame-overlap)));
-}
-/* Placeholder box when no artwork path is given */
-.card-art .art-placeholder {
-  aspect-ratio: 5 / 3.4;
-  background: radial-gradient(ellipse at 40% 30%, #c9baa0, #a8977a 75%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8em;
-  font-style: italic;
-  color: rgba(51,41,28,0.55);
-}
-/* Harm/progress squares fill the art's bottom-right notches.
-   Anchored to the FRAME BOTTOM LINE (frame-top + frame-height), NOT the
-   image's bottom edge — so bottom bleed can't shift them. Their top sits
-   at the notch top (frame bottom minus notch depth); being taller than the
-   notch, they overhang below the frame line. Positioned relative to .card. */
-.art-stats {
-  position: absolute;
-  right: var(--stat-right);
-  top: calc(var(--frame-top) + var(--frame-height) - var(--notch-depth));
-  display: flex;
-  gap: var(--stat-gap);
-  z-index: 3;
-  --stat-boost: 1.0;   /* VIEWER ONLY: harm/progress size multiplier (1 = builder size, 1.2 = +20%) */
-}
-
-/* ----- Rules text band ----- */
-.card-text {
-  position: relative;
-  padding: 0.55em 0.8em 0.7em;
-  background:
-    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.35), transparent 60%),
-    var(--parchment);
-}
-.card-text .rules-block {
-  font-size: 0.85em;
-  line-height: 1.42;
-  margin: 0 0 0.55em;
-}
-.card-text .rules-block:last-child { margin-bottom: 0; }
-.card-text .rules-block + .rules-block {
-  border-top: 1px solid rgba(51,41,28,0.15);
-  padding-top: 0.55em;
-}
-/* Keywords2: the keyword line that sits below the artwork */
-.card-text .keywords-line {
-  font-size: 0.72em;
-  font-style: italic;
-  font-weight: 600;
-  opacity: 0.85;
-  text-align: left;
-}
-
-/* Test line styling — identical to the test builder */
-.test-line .test-prefix { font-size: 1.2em; }
-.test-line .aspect { font-weight: 700; letter-spacing: 0.02em; }
-.test-line .aspect.AWA { color: var(--awa); }
-.test-line .aspect.FIT { color: var(--fit); }
-.test-line .aspect.FOC { color: var(--foc); }
-.test-line .aspect.SPI { color: var(--spi); }
-.test-line .verb { font-weight: 700; }
-.test-line .difficulty { font-weight: 700; }
-.test-line .flavor { font-style: italic; opacity: 0.85; }
-.test-line .then { font-weight: 800; letter-spacing: -0.05em; }
-
-/* ----- Clear line (above the challenge bands) ----- */
-.clear-line {
-  font-size: 0.82em;
-  line-height: 1.35;
-  padding: 0.4em 0.8em;
-  color: var(--ink);
-  background: var(--parchment);
-  border-top: 1px solid rgba(51,41,28,0.15);
-}
-.clear-line .clear-label {
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  margin-right: 0.35em;
-}
-
-/* ----- Challenge bands ----- */
-.challenge-band {
-  display: flex;
-  align-items: center;
-  gap: 0.55em;
-  padding: 0.4em 0.7em;
-  line-height: 1.35;
-}
-.challenge-band .band-text { font-size: 0.82em; }
-.challenge-band .badge-img {
-  flex: 0 0 auto;
-  display: block;
-  /* sized to match the terrain badge */
-  width: var(--badge-size);
-  height: var(--badge-size);
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
-}
-.challenge-band.sun {
-  background: linear-gradient(90deg, var(--band-sun-a), var(--band-sun-b));
-  color: #fff;
-}
-.challenge-band.mountain {
-  background: var(--band-mountain);
-  color: #fff;
-}
-.challenge-band.crest {
-  background: var(--band-crest);
-  color: #fff;
-}
-
-/* ----- Challenge-icon breathing glow (opt-in) -----
-   Dormant unless an ancestor carries .fx-glow (the reader toggles it on <body>).
-   A slow warm halo swells and fades on each challenge icon; the three bands are
-   staggered so they don't pulse in lockstep. The base drop-shadow is kept inside
-   the keyframes so it never flickers. */
-@keyframes badgeBreath {
-  0%, 100% { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)) drop-shadow(0 0 0.05em rgba(255,244,214,0)); }
-  50%      { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)) drop-shadow(0 0 0.30em rgba(255,244,214,0.9)); }
-}
-.fx-glow .challenge-band .badge-img { animation: badgeBreath 4.5s ease-in-out infinite; }
-.fx-glow .challenge-band.mountain .badge-img { animation-delay: 0.6s; }
-.fx-glow .challenge-band.crest    .badge-img { animation-delay: 1.2s; }
-@media (prefers-reduced-motion: reduce) {
-  .fx-glow .challenge-band .badge-img { animation: none; }
-}
-
-/* ----- Deck footer ----- */
-.card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.8em;
-  padding: 0.35em 0.8em 0.45em;
-  font-size: 0.6em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(51,41,28,0.75);
-  background: linear-gradient(180deg, transparent, rgba(51,41,28,0.06));
-}
-.card-footer .deck-text { font-weight: 700; }
-.card-footer .deck-copyright { margin-left: auto; }
-
-/* Inline icon (CSS mask trick, same as test builder).
-   A SOLID SQUARE means the SVG file wasn't found. */
-.icon {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.14em;
-  background-color: currentColor;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-}
+/* Card-face styles (the ".card" system) now live in card_style.css, shared with card_builder.html. */
+/* Reader-only tweak: enlarge the harm/progress squares vs. the builder's default. */
+.card { --stat-boost: 1.2; }
 
 /* ============================================================
    MAP MODE  (ported from the standalone map_view prototype)
@@ -578,6 +231,12 @@ body.tests-mode #testsStage { display: block; }
 .grid-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; align-items: start; padding: 14px 12px 40px; }
 .grid-cell { cursor: pointer; transition: transform .1s; }
 .grid-cell:hover { transform: translateY(-2px); }
+/* Landscape Location cards span 2 grid columns — roughly the correct
+   relative physical scale next to portrait neighbors. Falls back to a
+   single column on very narrow screens where only one column exists. */
+.grid-cell:has(.tpl-location) { grid-column: span 2; }
+@media (max-width: 480px){ .grid-cell:has(.tpl-location) { grid-column: auto; } }
+.grid-cell .card:has(> .tpl-location) { width: 100%; }  /* overrides the shared 140% rule */
 .grid-empty { color: var(--text-dim); text-align: center; padding: 50px 20px; font-size: 14px; }
 
 /* ---- quantity stack (grid view): thin "card top" slivers peeking
@@ -624,6 +283,7 @@ body.tests-mode #testsStage { display: block; }
     <button data-mode="terrain">Terrain</button>
     <button data-mode="beings">Beings</button>
     <button data-mode="locations">Locations</button>
+    <button data-mode="missions">Missions</button>
     <button data-mode="decks">Decks</button>
     <button data-mode="map">Map</button>
     <button data-mode="tests">Tests</button>
@@ -685,226 +345,8 @@ body.tests-mode #testsStage { display: block; }
 
 <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
 
+<script src="card_render.js"></script>
 <script>
-const ICONS = {
-  progress:    "ER_Icons/progress.svg",
-  harm:        "ER_Icons/harm.svg",
-  conflict:    "ER_Icons/conflict.svg",
-  connection:  "ER_Icons/connection.svg",
-  exploration: "ER_Icons/exploration.svg",
-  reason:      "ER_Icons/reason.svg",
-  sun:         "ER_Icons/sun.svg",
-  mountain:    "ER_Icons/mountain.svg",
-  crest:       "ER_Icons/crest.svg",
-  ranger:      "ER_Icons/ranger.svg",
-  book:        "ER_Icons/book.svg",
-  then:        "ER_Icons/then.svg"
-};
-
-/* Terrain/set icons — keys match the dropdown, values are the
-   exact filenames you gave me. */
-const TERRAIN_ICONS = {
-  woods:          "ER_Icons/woods.svg",
-  grasslands:     "ER_Icons/grasslands.svg",
-  lakeshore:      "ER_Icons/lakeshore.svg",
-  mountainterrain:"ER_Icons/mountainterrain.svg",
-  "old-growth":   "ER_Icons/old-growth.svg",
-  ravine:         "ER_Icons/ravine.svg",
-  river:          "ER_Icons/river.svg",
-  swamp:          "ER_Icons/swamp.svg",
-  pivotal:        "ER_Icons/pivotal.svg",
-  valley_set:     "ER_Icons/valley_set.svg"
-};
-
-const TERRAIN_COLORS = {
-  woods: "#2f7d3b", grasslands: "#7a9a2e", lakeshore: "#2e7d8f",
-  mountainterrain: "#6b6f76", "old-growth": "#1e5b33", ravine: "#7a5230",
-  river: "#3a6ea8", swamp: "#5c6b3c",
-  pivotal: "#6a3d7c", valley_set: "#a97b0e"
-};
-
-/* ============================================================
-   DECK TABLE — each deck has a fixed size; the footer line is
-   generated as "LABEL - N OF SIZE". Sizes below are the ones
-   confirmed so far; add or correct entries as needed.
-   ============================================================ */
-const DECKS = {
-  /* label + deck size (drives the "LABEL - N OF SIZE" footer) + badge icon.
-     Terrain decks reference their own terrain icon; location/new decks (and
-     General, which has no terrain symbol) fall back to "pivotal" until they
-     get custom art. Each icon value is a key in TERRAIN_ICONS. */
-  "branch":            { label: "Branch",            size: 5,  icon: "pivotal" },
-  "fractured-wall":    { label: "Fractured Wall",    size: 3,  icon: "pivotal" },
-  "general":           { label: "General",           size: 15, icon: "pivotal" },
-  "grassland":         { label: "Grassland",         size: 12, icon: "grasslands" },
-  "lakeshore":         { label: "Lakeshore",         size: 12, icon: "lakeshore" },
-  "lone-tree-station": { label: "Lone Tree Station", size: 5,  icon: "pivotal" },
-  "marsh-of-rebirth":  { label: "Marsh of Rebirth",  size: 2,  icon: "pivotal" },
-  "meadow":            { label: "Meadow",            size: 4,  icon: "pivotal" },
-  "mountain-pass":     { label: "Mountain Pass",     size: 12, icon: "mountainterrain" },
-  "northern-outpost":  { label: "Northern Outpost",  size: 3,  icon: "pivotal" },
-  "old-growth":        { label: "Old-Growth",        size: 12, icon: "old-growth" },
-  "ravine":            { label: "Ravine",            size: 12, icon: "ravine" },
-  "river":             { label: "River",             size: 12, icon: "river" },
-  "spire":             { label: "Spire",             size: 6,  icon: "pivotal" },
-  "swamp":             { label: "Swamp",             size: 12, icon: "swamp" },
-  "tumbledown":        { label: "Tumbledown",        size: 3,  icon: "pivotal" },
-  "valley":            { label: "Valley",            size: 14, icon: "valley_set" },
-  "white-sky":         { label: "White Sky",         size: 4,  icon: "pivotal" },
-  "woods":             { label: "Woods",             size: 12, icon: "woods" }
-};
-
-/* ---------- shared helpers (same as test builder) ---------- */
-function iconHTML(name) {
-  const src = ICONS[name];
-  if (!src) return "<span>[" + name + "?]</span>";
-  return '<span class="icon" style="-webkit-mask-image:url(\'' + src +
-         '\');mask-image:url(\'' + src + '\')" title="' + name + '"></span>';
-}
-
-function escapeHTML(raw) {
-  return raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function renderText(raw) {
-  return escapeHTML(raw).replace(/\{(\w+)\}/g, function (_, name) {
-    return iconHTML(name);   /* {then} now draws then.svg like any other icon */
-  });
-}
-
-function renderTest(t) {
-  /* Opening cluster — aspect, "+", approach icon, colon —
-     renders 20% larger than the body text */
-  let html = '<span class="test-prefix">';
-  html += '<span class="aspect ' + t.aspect + '">' + t.aspect + '</span>';
-  html += ' + ' + iconHTML(t.approach) + ':';
-  html += '</span> ';
-  html += '<span class="verb">' + renderText(t.verb) + '</span> ';
-  html += '<span class="difficulty">[' + t.difficulty + ']</span> ';
-  if (t.flavor) html += '<span class="flavor">' + renderText(t.flavor) + '</span> ';
-  html += renderText(t.effect);
-  if (t.fail) html += ' <span class="fail">' + renderText(t.fail) + '</span>';
-  return html;
-}
-
-/* ============================================================
-   renderCard(card) — builds the full card face HTML.
-   This is THE function the card viewer will use.
-   ============================================================ */
-function renderCard(c) {
-  let html = "";
-
-  /* ----- terrain badge + placement arrow (card-anchored,
-     positioned to nest into the art template's notch) ----- */
-  /* Terrain badge is driven by the selected deck/set (all "pivotal" for now;
-     set DECKS[key].icon to a real terrain key per deck later). */
-  const badgeDeck = (c.deck && c.deck.set) ? DECKS[c.deck.set] : null;
-  const badgeIcon = badgeDeck ? (badgeDeck.icon || "pivotal") : "";
-  if (badgeIcon) {
-    const tSrc = TERRAIN_ICONS[badgeIcon];
-    html += '<div class="terrain-badge" title="' + escapeHTML(badgeDeck.label || badgeIcon) + '">';
-    if (tSrc) {
-      html += '<img src="' + tSrc + '" alt="">';
-    } else {
-      const tColor = TERRAIN_COLORS[badgeIcon] || "#2f7d3b";
-      html += '<div class="terrain-circle" style="background:' + tColor + '">' +
-              '<span class="terrain-letter">' +
-              escapeHTML(badgeIcon.slice(0, 2).toUpperCase()) +
-              '</span></div>';
-    }
-    html += '</div>';
-  }
-  if (c.placement) {
-    const dir = (c.placement === "on_the_way") ? "up" : "down";
-    html += '<div class="placement-arrow ' + dir + '" title="' +
-            escapeHTML(c.placement) + '"></div>';
-  }
-
-  /* ----- header band: name, keywords, presence ----- */
-  html += '<div class="card-header">';
-  html += '<div class="card-title">';
-  html += '<div class="name">' + escapeHTML(c.name || "Untitled") + '</div>';
-  if (c.keywords1) {
-    html += '<div class="keywords">' + escapeHTML(c.keywords1) + '</div>';
-  }
-  html += '</div>';
-  if (c.presence !== "" && c.presence !== null && !isNaN(c.presence)) {
-    html += '<div class="stat-square presence" title="Presence"><span>' + c.presence + '</span></div>';
-  }
-  html += '</div>'; /* /card-header */
-
-  /* ----- artwork (image sets its own height) ----- */
-  html += '<div class="card-art">';
-  if (c.artwork) {
-    html += '<img src="' + escapeHTML(c.artwork) + '" alt="">';
-  } else {
-    html += '<div class="art-placeholder">artwork</div>';
-  }
-  html += '</div>'; /* /card-art */
-
-  /* Harm/progress squares live OUTSIDE card-art, anchored (via CSS) to the
-     frame bottom line so the image's own height/bottom-bleed can't move them. */
-  let statHTML = "";
-  if (c.harm !== "" && c.harm !== null && !isNaN(c.harm)) {
-    statHTML += '<div class="stat-square harm" title="Harm threshold"><span>' + c.harm + '</span></div>';
-  }
-  if (c.progress !== "" && c.progress !== null && !isNaN(c.progress)) {
-    statHTML += '<div class="stat-square progress" title="Progress threshold"><span>' + c.progress + '</span></div>';
-  }
-  if (statHTML) html += '<div class="art-stats">' + statHTML + '</div>';
-
-  /* ----- rules text ----- */
-  /* Order below the artwork: keywords2 first, then
-     condition1, condition2, then tests. */
-  const blocks = [];
-  if (c.keywords2) blocks.push('<p class="rules-block keywords-line">' + escapeHTML(c.keywords2) + '</p>');
-  if (c.condition1) blocks.push('<p class="rules-block">' + renderText(c.condition1) + '</p>');
-  if (c.condition2) blocks.push('<p class="rules-block">' + renderText(c.condition2) + '</p>');
-  (c.tests || []).forEach(function (t) {
-    blocks.push('<p class="rules-block test-line">' + renderTest(t) + '</p>');
-  });
-  if (blocks.length) {
-    html += '<div class="card-text">' + blocks.join("") + '</div>';
-  }
-
-  /* ----- clear line (sits just above the challenge bands) ----- */
-  if (c.clear) {
-    html += '<div class="clear-line"><span class="clear-label">Clear</span> ' + renderText(c.clear) + '</div>';
-  }
-
-  /* ----- challenge bands, displayed sun / mountain / crest ----- */
-  const bands = [
-    { key: "sun", cls: "sun" },
-    { key: "mountain", cls: "mountain" },
-    { key: "crest", cls: "crest" }
-  ];
-  bands.forEach(function (b) {
-    const txt = (c.challenge || {})[b.key];
-    if (!txt) return;
-    html += '<div class="challenge-band ' + b.cls + '">';
-    html += '<img class="badge-img" src="' + ICONS[b.key] + '" alt="' + b.key + '">';
-    html += '<div class="band-text">' + renderText(txt) + '</div>';
-    html += '</div>';
-  });
-
-  /* ----- deck footer ----- */
-  const d = c.deck || {};
-  let deckLine = "";
-  if (d.set && DECKS[d.set]) {
-    deckLine = DECKS[d.set].label.toUpperCase() + " - " +
-               (d.number || "?") + " OF " + DECKS[d.set].size;
-  } else if (d.text) {
-    deckLine = d.text; /* legacy free-text fallback */
-  }
-  if (deckLine || d.copyright) {
-    html += '<div class="card-footer">';
-    html += '<span class="deck-text">' + escapeHTML(deckLine) + '</span>';
-    html += '<span class="deck-copyright">' + escapeHTML(d.copyright || "") + '</span>';
-    html += '</div>';
-  }
-
-  return html;
-}
 
 
 /* ============================================================
@@ -951,6 +393,10 @@ function buildList(){
   } else if (mode === "locations"){
     list = list.filter(function(c){ return typeOf(c) === "location"; });
     list.sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });
+  } else if (mode === "missions"){
+    /* cardType is what renderCard dispatches on, so it's the reliable filter */
+    list = list.filter(function(c){ return c.cardType === "mission"; });
+    list.sort(function(a,b){ return num(a) - num(b) || String(a.name).localeCompare(String(b.name)); });
   } else if (mode === "decks"){
     chips = distinct(ALL.map(setOf).filter(Boolean)).sort();
     chips = ["All"].concat(chips);
@@ -1007,7 +453,10 @@ function layout(){
   var track = document.getElementById("track");
   track.style.setProperty("--slide-w", slideW + "px");
   document.querySelectorAll("#track .card").forEach(function(card){
-    card.style.fontSize = (slideW / 21) + "px";   /* same rule the builder uses */
+    /* CSS gives portrait cards width min(380px, 100%) and landscape cards
+       the full slide width; either way 1em = SHORT edge / 21, so text
+       renders at the correct proportion for both orientations. */
+    card.style.fontSize = (Math.min(card.clientWidth, card.clientHeight) / 21) + "px";
   });
   goTo(index, false);
 }
@@ -1147,10 +596,16 @@ function renderGrid(){
   layoutGrid();
 }
 function layoutGrid(){
-  var first = document.querySelector("#gridInner .grid-cell");
-  if (!first) return;
-  var w = first.clientWidth;
-  document.querySelectorAll("#gridInner .grid-cell .card").forEach(function(card){ card.style.fontSize = (w / 21) + "px"; });
+  /* Per-cell sizing: span-2 landscape cells are wider than portrait cells,
+     so measure each cell rather than assuming the first cell's width.
+     The font base stays deterministic by deriving from the CELL width:
+     portrait 1em = cellW/21; landscape 1em = shortEdge/21 = (cellW x 2.5/3.5)/21. */
+  document.querySelectorAll("#gridInner .grid-cell").forEach(function(cell){
+    var card = cell.querySelector(".card"); if (!card) return;
+    var w = cell.clientWidth;
+    var isLandscape = !!card.querySelector(".tpl-location");
+    card.style.fontSize = ((isLandscape ? w * (2.5 / 3.5) : w) / 21) + "px";
+  });
 }
 function expandCard(i){
   var c = items[i]; if (!c) return;
@@ -1161,8 +616,13 @@ function expandCard(i){
   inner.style.removeProperty("--top-bleed-px"); inner.style.removeProperty("--frame-height-px");
   if (c.topBleed != null && c.topBleed !== "") inner.style.setProperty("--top-bleed-px", c.topBleed);
   if (c.frameHeight != null && c.frameHeight !== "") inner.style.setProperty("--frame-height-px", c.frameHeight);
-  var w = Math.min(380, window.innerWidth * 0.86);
-  inner.style.fontSize = (w / 21) + "px";
+  /* Landscape Location cards expand wider than portrait cards. The inline
+     width also overrides the shared stylesheet's 140% location rule. */
+  var isLandscape = (c.cardType === "location");
+  var w = isLandscape ? Math.min(560, window.innerWidth * 0.92)
+                      : Math.min(380, window.innerWidth * 0.86);
+  inner.style.width = w + "px";
+  inner.style.fontSize = ((isLandscape ? w * (2.5 / 3.5) : w) / 21) + "px";
   document.getElementById("cardModal").classList.add("show");
 }
 (function(){

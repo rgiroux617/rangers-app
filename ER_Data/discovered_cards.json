@@ -753,5 +753,353 @@
       "number": 13,
       "copyright": "©2026 BUGMAN LLC"
     }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "The Tenebrae",
+    "keywords1": "Feature / Biomeld",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 2,
+    "harm": 0,
+    "progress": 12,
+    "artwork": "ER_Art/tenebrae.png",
+    "topBleed": 54,
+    "frameHeight": 1000,
+    "condition1": "When you perform a test that interacts with a card in the same area as this feature, reduce your effort by 1.",
+    "condition2": "",
+    "tests": [],
+    "clear": "{book} 88",
+    "challenge": {
+      "sun": "Move this feature",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "valley",
+      "number": 1,
+      "copyright": "©2026 Bugman LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Ranger Cache",
+    "keywords1": "Feature / Supply",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 1,
+    "harm": 3,
+    "progress": 0,
+    "artwork": "ER_Art/ranger_cache.png",
+    "topBleed": 0,
+    "frameHeight": 838,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "exploration",
+        "verb": "Search",
+        "difficulty": 2,
+        "flavor": "the cache for useful gear to",
+        "effect": "move your  {ranger} to this feature.  Then you may search your deck for a gear, and equip it.  If you fail, move your {ranger} to this feature and you may add 1 token to one of your equipped gear.",
+        "fail": ""
+      }
+    ],
+    "clear": "each Ranger shuffles 2 cards from their Ranger discard into their deck.  {book} 79",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "valley",
+      "number": 5,
+      "copyright": "©2026 Bugman LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Ol Bloody Clicker",
+    "keywords1": "Being / Predator / Biomeld",
+    "keywords2": "Disconnected",
+    "placement": "on_the_way",
+    "presence": 3,
+    "harm": 24,
+    "progress": 12,
+    "artwork": "ER_Art/ol_bloody_clicker.png",
+    "topBleed": 75,
+    "frameHeight": 651,
+    "condition1": "Response: After this being is exhausted by a prey's mountain challenge effect , ready this being. Then add 2 {progress} to it.",
+    "condition2": "",
+    "tests": [],
+    "clear": "{book} 71",
+    "challenge": {
+      "sun": "Add 3 {harm} to the active feature with the lowest presence.  If that feature is a food, add 1 {progress} to this being.",
+      "crest": "Suffer 1 injury",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "valley",
+      "number": 14,
+      "copyright": "©2022 EBG"
+    }
+  },
+  {
+    "cardType": "mission",
+    "quantity": 1,
+    "name": "Lure",
+    "keywords1": "Mission / Side",
+    "headerArt": "ER_Art/mission.png",
+    "blocks": [
+      {
+        "type": "flavor",
+        "text": "Locate one of the local mega-predators by finding prey to lure it out."
+      },
+      {
+        "type": "response",
+        "icon": "",
+        "label": "",
+        "text": "When a prey is cleared you can set it aside instead of discarding it."
+      },
+      {
+        "type": "border"
+      },
+      {
+        "type": "instructions",
+        "text": "Arrive at a new location while there is 5 or more total presence of prey set aside: {book} 1.42"
+      },
+      {
+        "type": "response",
+        "icon": "",
+        "label": "",
+        "text": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "mountain": "",
+      "crest": "If there are 2 active predators and at least 1 set aside prey, exhaust them. {then} Return 1 set aside prey to the collection."
+    },
+    "deck": {
+      "number": 29,
+      "copyright": "2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "mission",
+    "quantity": 1,
+    "name": "Arcology Archaeology",
+    "keywords1": "mission / side",
+    "headerArt": "ER_Art/mission.png",
+    "blocks": [
+      {
+        "type": "flavor",
+        "text": "Silaro Mako has asked you to keep an eye out for remnants of the old arcology for him."
+      },
+      {
+        "type": "note",
+        "text": "After a ruin is cleared: {book} 1.49"
+      },
+      {
+        "type": "border"
+      },
+      {
+        "type": "instructions",
+        "text": "After this mission has 3 check marks, find Silaro Mako to continue."
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "mountain": "",
+      "crest": ""
+    },
+    "deck": {
+      "number": 33,
+      "copyright": "2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "mission",
+    "quantity": 1,
+    "name": "Biscuit Delivery",
+    "keywords1": "Mission / Story",
+    "headerArt": "ER_Art/mission.png",
+    "blocks": [
+      {
+        "type": "flavor",
+        "text": "Continuing a time honored Ranger tradition, Calypsa has tasked you with delivering biscuits to the people of White Sky as your first mission.\nFind Hy Pimpot at Lone Tree Station.  He'll give you the biscuits and send you on your way."
+      },
+      {
+        "type": "note",
+        "text": "During this mission, use {book} 91, instead if the normal entries for Hy Pimpot, Kordo, Nal, and Quisi Vos."
+      },
+      {
+        "type": "border"
+      },
+      {
+        "type": "instructions",
+        "text": "Travel away from Lone Tree Station while Hy Pimpot is in play: {book} 1.01"
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "If Quisi Vos is not in the path discard, she is drawn by the baked goods.  {then} Search the Valley set for Quisi and put her in play.",
+      "mountain": "",
+      "crest": ""
+    },
+    "deck": {
+      "number": 7,
+      "copyright": "2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "location",
+    "quantity": 1,
+    "name": "Golden Shore",
+    "keywords1": "Location / Water / Trail",
+    "artist": "",
+    "presence": 1,
+    "progress": 3,
+    "progressPerRanger": true,
+    "artwork": "ER_Art/golden_shore.png",
+    "topBleed": 0,
+    "frameHeight": 693,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "SPI",
+        "approach": "reason",
+        "verb": "Contemplate",
+        "difficulty": 2,
+        "flavor": "the rhythmic waves as they lap the glittering shoreline",
+        "effect": "to soothe 1 fatigue for every 2 effort.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "number": 5,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "location",
+    "quantity": 1,
+    "name": "Northern Outpost",
+    "keywords1": "Location / Pivotal / Range Station",
+    "artist": "",
+    "presence": 2,
+    "progress": 4,
+    "progressPerRanger": true,
+    "artwork": "ER_Art/northern_outpost.png",
+    "topBleed": 52,
+    "frameHeight": 604,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FOC",
+        "approach": "reason",
+        "verb": "Tidy",
+        "difficulty": 1,
+        "flavor": "the remote outpost to",
+        "effect": "discard 1 neglect from this location.  If you fail, it fatigues you.",
+        "fail": ""
+      }
+    ],
+    "clear": "When there is no neglect on this location: {book} 4.1",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "number": 5,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "location",
+    "quantity": 1,
+    "name": "Lone Tree Station",
+    "keywords1": "Location / Pivotal / Forest / Ranger Station",
+    "artist": "",
+    "presence": 1,
+    "progress": 3,
+    "progressPerRanger": true,
+    "artwork": "ER_Art/lone_tree_station.png",
+    "topBleed": 0,
+    "frameHeight": 647,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "connection",
+        "verb": "Search",
+        "difficulty": 1,
+        "flavor": "beneath the shade of your gig-redwood home to",
+        "effect": "scout path cards equal to your effort, then draw 1 path card.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "number": 2,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "location",
+    "quantity": 1,
+    "name": "White Sky",
+    "keywords1": "Location / Pivotal / Water / Trail",
+    "artist": "",
+    "presence": 1,
+    "progress": 3,
+    "progressPerRanger": true,
+    "artwork": "ER_Art/white_sky.png",
+    "topBleed": 0,
+    "frameHeight": 700,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "connection",
+        "verb": "Search",
+        "difficulty": 1,
+        "flavor": "the shores besides the towering parasols to",
+        "effect": "scout path cards equal to your effort, then draw 1 path card.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "number": 2,
+      "copyright": "©2026 BUGMAN LLC"
+    }
   }
 ]

@@ -1,0 +1,632 @@
+/* ============================================================
+   EARTHBORNE RANGERS — SHARED CARD FACE STYLES
+   ------------------------------------------------------------
+   Loaded by BOTH card_builder.html and index.html via
+   <link rel="stylesheet" href="card_style.css">. This is the
+   card face only — builder chrome (the dark form UI) and reader
+   chrome (the swipe/grid controls) stay local to each HTML file.
+
+   NOTE ON MERGING: card_builder.html and index.html had already
+   drifted apart in two small spots before this refactor:
+     --badge-cx was 2.6em in the builder, 2.5em in the viewer
+     .placement-arrow had an extra "- 0.15em" nudge in the viewer only
+   I've kept the builder's numbers as canonical below since that's
+   where you do your reference-art tuning. Flag it if the viewer's
+   version was actually the deliberate fix and I got it backwards.
+   ============================================================ */
+
+:root {
+  /* ---- Aspect colors -------------------------------------- */
+  --awa: #2f7d3b;
+  --fit: #b3282d;
+  --foc: #2b6f9e;
+  --spi: #a97b0e;
+
+  /* ---- Card surface & stat squares ------------------------ */
+  --parchment: #efe4cd;
+  --parchment-edge: #d9c9a8;
+  --ink: #33291c;
+  --presence: #6a3d7c;   /* purple square */
+  --harm: #b3282d;       /* red square    */
+  --progress: #3a93b5;   /* blue square   */
+
+  /* ---- Challenge bands ------------------------------------ */
+  --band-sun-a: #f2b52e;
+  --band-sun-b: #e88a1a;
+  --band-crest: #b3282d;
+  --band-mountain: #1f4e79;
+
+  /* ---- Builder chrome ------------------------------------- */
+  --bg: #23201b;
+  --panel: #2d2922;
+  --panel-line: #4a4335;
+  --text: #d8d0c0;
+  --text-dim: #948a75;
+  --accent: #c9a44c;
+}
+
+/* ============================================================
+   THE CARD FACE — shared by builder preview + viewer.
+   All internal sizes use em so the whole card scales from one
+   font-size set on .card (done in JS from the card's width).
+   ============================================================ */
+.card {
+  position: relative;
+  isolation: isolate;   /* keep each card's internal layers self-contained */
+  background: var(--parchment);
+  border-radius: 0.9em;
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.5);
+  border: 1px solid var(--parchment-edge);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color: var(--ink);
+  aspect-ratio: 2.5 / 3.5;   /* true playing-card proportions — width drives height now */
+
+  /* ---- ART TEMPLATE GEOMETRY (measured from Wolhound.png) ----
+     All in em; 1em = card width / 21. Tune here if art changes.
+     Used by the PATH template below. */
+  --header-h: 3.4em;      /* header band height; art starts here */
+  --badge-cx: 2.6em;      /* terrain badge center, from left edge */
+  --badge-size: 3em;      /* terrain badge diameter */
+  --badge-top: 0.4em;     /* badge inset from card top */
+  --notch-r: 1.34em;      /* radius of the art's semicircle cutout */
+  --notch-depth: 1.77em;  /* how deep the bottom-right notches cut into the art */
+  --stat-size: 2.16em;    /* squares fill the notch width exactly */
+  --stat-gap: 0.38em;     /* the measured gap between the two notches */
+  --stat-right: 1.49em;   /* squares flush with the notch right edge */
+  --stat-boost: 1.0;      /* VIEWER ONLY: harm/progress size multiplier. Override in
+                              index.html's own <style> if you want the reader's squares
+                              bigger than the builder's (1.2 = +20%). Leave at 1.0 here. */
+
+  /* ---- PER-CARD ART BLEED (entered in the form, in raw-PNG px) ----
+     The raw art PNGs are a FIXED width, so one constant converts px to
+     the card's em units (em = width/21, art drawn at full card width):
+        em_per_px = 21 / 1255 = 0.016733
+     JS overwrites --top-bleed-px / --frame-height-px per card; the
+     defaults below are just placeholders so the card renders standalone.
+     This bleed mechanism is generic and reused by the Location template too. */
+  --art-em-per-px: 0.016733;   /* 21 / 1255  — change only if PNG width changes */
+  --top-bleed-px: 108;         /* placeholder; set per-card by JS */
+  --frame-height-px: 597;      /* placeholder; set per-card by JS */
+  --frame-overlap: 0em;        /* nudge: how far the frame line rides UP into the header */
+
+  /* derived (don't edit — computed from the two px inputs above) */
+  --top-bleed:    calc(var(--top-bleed-px)    * var(--art-em-per-px) * 1em);
+  --frame-height: calc(var(--frame-height-px) * var(--art-em-per-px) * 1em);
+  --frame-top:    calc(var(--header-h) - var(--frame-overlap));  /* y of the flat frame top line */
+}
+
+/* ----- Header band (PATH template ONLY) ----- */
+/* The parchment banner is a separate layer BENEATH the art, so the artwork's
+   upward bleed rides OVER the banner and stays visible. The header element
+   itself is transparent and sits ABOVE the art, keeping the title, keywords,
+   badge and presence square legible on top of any bleed.
+   Scoped away from .tpl-location / .tpl-mission — without this, the banner
+   painted over EVERY card at a fixed height (it targets .card directly, not
+   anything Path-specific), silently covering the top of the Location art and
+   the Mission header/title underneath it. */
+.card:not(:has(> .tpl-location)):not(:has(> .tpl-mission))::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: linear-gradient(180deg, #f3ead6, #e9dcc0);
+  border-bottom: 1px solid var(--parchment-edge);
+  z-index: 1;            /* below the art (z-index 2) */
+}
+.card-header {
+  position: relative;
+  z-index: 3;            /* title/keywords/presence stay above the art bleed */
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  /* left padding clears the absolutely-positioned terrain badge;
+     top padding gives the title breathing room */
+  padding: 0.3em 0.7em 0 4.6em;
+  background: transparent; /* banner is now .card::before, beneath the art */
+}
+/* Terrain badge: sits in the header band, next to the title */
+.terrain-badge {
+  position: absolute;
+  left: calc(var(--badge-cx) - var(--badge-size) / 2);
+  top: var(--badge-top);
+  width: var(--badge-size);
+  height: var(--badge-size);
+  z-index: 4;
+}
+.terrain-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+/* Fallback circle, used only if no icon file is mapped */
+.terrain-badge .terrain-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #2f7d3b;
+  border: 0.14em solid #f7f1e2;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7f1e2;
+}
+.terrain-badge .terrain-letter {
+  font-weight: 700;
+  font-size: 1.1em;
+  letter-spacing: 0.02em;
+}
+/* Placement arrow: sits inside the semicircle notch cut from the
+   artwork, just below the header band.
+   .down = Within Reach, .up = On the Way */
+.placement-arrow {
+  position: absolute;
+  left: var(--badge-cx);
+  transform: translateX(-50%);
+  /* vertically centered in the semicircle cutout (arrow is 0.7em tall) */
+  top: calc(var(--frame-top) + (var(--notch-r) - 0.7em) / 2);
+  width: 0; height: 0;
+  border-left: 0.55em solid transparent;
+  border-right: 0.55em solid transparent;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3));
+  z-index: 4;
+}
+.placement-arrow.down { border-top: 0.7em solid #e8a020; }
+.placement-arrow.up { border-bottom: 0.7em solid #e8a020; }
+.card-title { flex: 1 1 auto; min-width: 0; padding-top: 0.1em; }
+.card-title .name {
+  font-weight: 700;
+  font-size: 1.15em;
+  line-height: 1.1;
+}
+.card-title .keywords {
+  font-size: 0.72em;
+  font-style: italic;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 0.15em;
+}
+
+/* ----- Stat squares (SHARED — presence/harm/progress, all templates) ----- */
+.stat-square {
+  flex: 0 0 auto;
+  width: var(--stat-size, 1.7em);
+  height: var(--stat-size, 1.7em);
+  border-radius: 0.25em;
+  border: 0.09em solid #d9b45c; /* thin gold band */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1em;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+/* The numeral is scaled up via an inner span so the square's own
+   em-based dimensions stay untouched */
+.stat-square span { font-size: 1.4em; }
+.stat-square.presence { background: var(--presence); }
+.stat-square.harm { background: var(--harm); }
+.stat-square.progress { background: var(--progress); }
+
+/* VIEWER: enlarge just the harm/progress boxes (and their numerals, so
+   the digit stays proportional) via --stat-boost. Presence is untouched.
+   Defaults to 1.0 (no-op) above; index.html overrides it locally. */
+.art-stats .stat-square { width: calc(var(--stat-size) * var(--stat-boost)); height: calc(var(--stat-size) * var(--stat-boost)); }
+.art-stats .stat-square span { font-size: calc(1.4em * var(--stat-boost)); }
+
+/* ----- Artwork (PATH template) ----- */
+/* The art image sets its own height (fixed width, edge to edge).
+   Negative top margin lets art overflow the frame line and
+   overlap the header band, as the template intends. */
+.card-art {
+  position: relative;
+  z-index: 2;   /* art (incl. its upward bleed) sits ABOVE the header banner */
+}
+.card-art img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Pull the image up by exactly the top bleed so the flat frame line
+     lands at --frame-top. Whatever bleeds ABOVE the line now rides UP over
+     the header banner (a lower layer) and stays visible, while the
+     title-to-frame distance stays fixed no matter how tall the bleed is. */
+  margin-top: calc(-1 * (var(--top-bleed) + var(--frame-overlap)));
+}
+/* Placeholder box when no artwork path is given */
+.card-art .art-placeholder {
+  aspect-ratio: 5 / 3.4;
+  background: radial-gradient(ellipse at 40% 30%, #c9baa0, #a8977a 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8em;
+  font-style: italic;
+  color: rgba(51,41,28,0.55);
+}
+/* Harm/progress squares fill the art's bottom-right notches (PATH template).
+   Anchored to the FRAME BOTTOM LINE (frame-top + frame-height), NOT the
+   image's bottom edge — so bottom bleed can't shift them. Their top sits
+   at the notch top (frame bottom minus notch depth); being taller than the
+   notch, they overhang below the frame line. Positioned relative to .card. */
+.art-stats {
+  position: absolute;
+  right: var(--stat-right);
+  top: calc(var(--frame-top) + var(--frame-height) - var(--notch-depth));
+  display: flex;
+  gap: var(--stat-gap);
+  z-index: 3;
+}
+
+/* ----- Rules text band (SHARED) ----- */
+.card-text {
+  position: relative;
+  padding: 0.55em 0.8em 0.7em;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.35), transparent 60%),
+    var(--parchment);
+}
+.card-text .rules-block {
+  font-size: 0.85em;
+  line-height: 1.42;
+  margin: 0 0 0.55em;
+}
+.card-text .rules-block:last-child { margin-bottom: 0; }
+.card-text .rules-block + .rules-block {
+  border-top: 1px solid rgba(51,41,28,0.15);
+  padding-top: 0.55em;
+}
+/* Keywords2: the keyword line that sits below the artwork (PATH template) */
+.card-text .keywords-line {
+  font-size: 0.72em;
+  font-style: italic;
+  font-weight: 600;
+  opacity: 0.85;
+  text-align: left;
+}
+
+/* Test line styling (SHARED — used by Path and Location tests alike) */
+.test-line .test-prefix { font-size: 1.2em; }
+.test-line .aspect { font-weight: 700; letter-spacing: 0.02em; }
+.test-line .aspect.AWA { color: var(--awa); }
+.test-line .aspect.FIT { color: var(--fit); }
+.test-line .aspect.FOC { color: var(--foc); }
+.test-line .aspect.SPI { color: var(--spi); }
+.test-line .verb { font-weight: 700; }
+.test-line .difficulty { font-weight: 700; }
+.test-line .flavor { font-style: italic; opacity: 0.85; }
+.test-line .then { font-weight: 800; letter-spacing: -0.05em; }
+
+/* ----- Clear line (SHARED — above the challenge bands) ----- */
+.clear-line {
+  font-size: 0.82em;
+  line-height: 1.35;
+  padding: 0.4em 0.8em;
+  color: var(--ink);
+  background: var(--parchment);
+  border-top: 1px solid rgba(51,41,28,0.15);
+}
+.clear-line .clear-label {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-right: 0.35em;
+}
+
+/* ----- Challenge bands (SHARED) ----- */
+.challenge-band {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.4em 0.7em;
+  line-height: 1.35;
+}
+.challenge-band .band-text { font-size: 0.82em; }
+.challenge-band .badge-img {
+  flex: 0 0 auto;
+  display: block;
+  /* sized to match the terrain badge */
+  width: var(--badge-size);
+  height: var(--badge-size);
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+.challenge-band.sun {
+  background: linear-gradient(90deg, var(--band-sun-a), var(--band-sun-b));
+  color: #fff;
+}
+.challenge-band.mountain {
+  background: var(--band-mountain);
+  color: #fff;
+}
+.challenge-band.crest {
+  background: var(--band-crest);
+  color: #fff;
+}
+
+/* ----- Challenge-icon breathing glow (opt-in) -----
+   Dormant unless an ancestor carries .fx-glow (the reader toggles it on <body>).
+   A slow warm halo swells and fades on each challenge icon; the three bands are
+   staggered so they don't pulse in lockstep. The base drop-shadow is kept inside
+   the keyframes so it never flickers. */
+@keyframes badgeBreath {
+  0%, 100% { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)) drop-shadow(0 0 0.05em rgba(255,244,214,0)); }
+  50%      { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)) drop-shadow(0 0 0.30em rgba(255,244,214,0.9)); }
+}
+.fx-glow .challenge-band .badge-img { animation: badgeBreath 4.5s ease-in-out infinite; }
+.fx-glow .challenge-band.mountain .badge-img { animation-delay: 0.6s; }
+.fx-glow .challenge-band.crest    .badge-img { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-glow .challenge-band .badge-img { animation: none; }
+}
+
+/* ----- Deck footer (SHARED) ----- */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.8em;
+  padding: 0.35em 0.8em 0.45em;
+  font-size: 0.6em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(51,41,28,0.75);
+  background: linear-gradient(180deg, transparent, rgba(51,41,28,0.06));
+}
+.card-footer .deck-text { font-weight: 700; }
+.card-footer .deck-artist { font-style: italic; font-weight: 600; }
+.card-footer .deck-copyright { margin-left: auto; }
+
+/* Inline icon (CSS mask trick). A SOLID SQUARE means the SVG file wasn't found. */
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* ============================================================
+   LOCATION TEMPLATE (.tpl-location)
+   ------------------------------------------------------------
+   First-pass geometry eyeballed from the Golden Shore/Atrox Mountain
+   samples — no real measurements yet, since this was read off
+   screenshots rather than the raw PNG. Tune --loc-spine-w and the
+   badge offsets below once you've got exact art.
+
+   .tpl-location fills .card's full fixed height (aspect-ratio lives
+   on .card) and lays its content out as a column: the art keeps its
+   own natural size, and the footer is pushed to the true bottom via
+   margin-top: auto — so nothing floats in dead space, and a fixed
+   bottom-left offset on Presence is genuinely constant regardless of
+   how much test/condition text a given card has.
+
+   Reuses --top-bleed / --frame-height / stat-square / card-text
+   / clear-line / challenge-band / card-footer from above.
+   ============================================================ */
+/* ----- LANDSCAPE FRAME -----
+   A Location card is the SAME physical card as every other type, just
+   rotated 90°. Width = 3.5/2.5 = 140% of the device width; the resulting
+   height is then 140% x (2.5/3.5) = exactly 100% of the device width —
+   so the 2.5" short edge occupies the same pixels in both orientations,
+   like real cards side by side on a table. scaleCard() in the builder
+   (and eventually the viewer) sets 1em = shortEdge/21, so text renders
+   at the same physical size on both orientations.
+
+   Art conversion: the landscape card is 21em x 1.4 = 29.4em wide.
+   Location art PNGs are 1120px wide and span the card MINUS the 3.2em
+   spine: (29.4 - 3.2) / 1120 = 0.023393. This override makes the shared
+   --top-bleed / --frame-height derivations (and thus the per-card
+   topBleed/frameHeight px form fields) map correctly for Location art. */
+.card:has(> .tpl-location) {
+  aspect-ratio: 3.5 / 2.5;
+  width: 140%;
+  --art-em-per-px: 0.023393;   /* 26.2em / 1120px — change only if PNG width changes */
+}
+
+.tpl-location {
+  position: relative;
+  z-index: 2;   /* safety net: sits above the Path banner even if :has() scoping above were ever unsupported */
+  --loc-spine-w: 3.2em;   /* width of the vertical title band (measured 108/1003 of card width on the Atrox scan) — holds 2 columns side by side */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.tpl-location .loc-spine {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: var(--loc-spine-w);
+  z-index: 4;
+  background: linear-gradient(180deg, #caa06a, #a97b45);
+  border-right: 1px solid var(--parchment-edge);
+  display: flex;                /* two columns side by side, NOT stacked */
+  align-items: flex-start;      /* top-justified */
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.6em 0;
+  overflow: hidden;
+  color: #f7f1e2;
+}
+/* Title and keywords are each their OWN vertical column (not one column
+   with both stacked inside it), title on the left, keywords to its
+   right — both reading bottom-to-top. */
+.tpl-location .loc-title,
+.tpl-location .loc-keywords {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);   /* bottom-to-top reading */
+  white-space: nowrap;
+}
+.tpl-location .loc-title {
+  font-weight: 700;
+  font-size: 1.05em;
+  letter-spacing: 0.01em;
+}
+.tpl-location .loc-keywords {
+  font-size: 0.68em;
+  font-style: italic;
+  opacity: 0.9;
+}
+.tpl-location .card-art.loc-art {
+  margin-left: var(--loc-spine-w);
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;   /* keeps its own natural size, never grows or shrinks */
+}
+.tpl-location .card-art.loc-art img {
+  margin-top: calc(-1 * var(--top-bleed));  /* same bleed mechanism as the Path template */
+}
+/* Presence: pinned to the TRUE bottom-left corner of the whole card —
+   not the art, not the wrapper's natural content height. This only
+   works because .tpl-location now fills .card's fixed height (above),
+   so "bottom: 0.4em relative to .tpl-location" really does mean
+   "0.4em from the card's actual bottom edge," constant on every card
+   regardless of art or how much text/test content it has. */
+.tpl-location .loc-presence {
+  position: absolute;
+  left: 0.5em;      /* centers the 2.16em square on the 3.2em spine */
+  bottom: 0.5em;    /* anchors the bottom of the brown spine column */
+  z-index: 5;       /* explicitly above the spine (z-index 4) */
+}
+/* Progress stays a sibling of .loc-art (positioned against .tpl-location),
+   and reads --frame-height the same way the Path template's harm/progress
+   squares do — so it's the Frame Height (px) field, not the art's actual
+   rendered size, that moves it vertically. */
+.tpl-location .loc-progress {
+  position: absolute;
+  right: 0.5em;
+  top: calc(var(--frame-height) - var(--notch-depth));
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+}
+.tpl-location .loc-progress .per-ranger {
+  font-size: 0.5em;   /* overrides the generic ".stat-square span" 1.4em rule above */
+  font-weight: 800;
+  margin-left: 0.05em;
+  margin-bottom: 0.2em;
+}
+.tpl-location .loc-text {
+  margin-left: var(--loc-spine-w);
+  flex: 0 0 auto;
+}
+/* Footer: shift past the spine (it runs the full card height and was
+   painting over the first few characters), center the deck-info text
+   specifically while keeping artist/copyright pinned to their corners,
+   and push itself to the true bottom of the card via margin-top: auto —
+   it's the last flex child, so it absorbs all the leftover column space
+   that used to just sit empty below the content. */
+.tpl-location .card-footer {
+  margin-left: var(--loc-spine-w);
+  margin-top: auto;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.4em;
+}
+.tpl-location .card-footer .deck-artist { justify-self: start; }
+.tpl-location .card-footer .deck-text { justify-self: center; }
+.tpl-location .card-footer .deck-copyright { justify-self: end; margin-left: 0; }
+
+/* ============================================================
+   MISSION TEMPLATE (.tpl-mission)
+   ------------------------------------------------------------
+   No full-bleed artwork — a fixed-height header band shows your
+   supplied headerArt image behind the title, then plain rules
+   text, then an optional row of material bubbles. First-pass
+   geometry; tune --mission-header-h once you see real art.
+   Reuses card-text / rules-block / clear-line / challenge-band
+   / card-footer from above.
+   ============================================================ */
+.tpl-mission {
+  position: relative;
+  z-index: 2;   /* safety net: sits above the Path banner even if :has() scoping above were ever unsupported */
+}
+.tpl-mission .mission-header {
+  position: relative;
+  min-height: 5.2em;
+  background-size: cover;
+  background-position: center;
+  background-color: #1f2f38;  /* fallback tone if no header art yet */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.7em 1em;
+  gap: 0.15em;
+}
+.tpl-mission .mission-art-placeholder {
+  position: absolute;
+  inset: 0;
+  background: none;
+  aspect-ratio: auto;
+}
+.tpl-mission .mission-title {
+  position: relative;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2em;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+.tpl-mission .mission-keywords {
+  position: relative;
+  color: #f2ece0;
+  font-size: 0.72em;
+  font-style: italic;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+.tpl-mission .resp-label {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-right: 0.25em;
+}
+
+/* Mission draws dividers only via an explicit Border block now, not
+   automatically between every pair of blocks — cancel the shared rule. */
+.tpl-mission .mission-text .rules-block + .rules-block {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* Flavor block: italic scene-setting text */
+.tpl-mission .mission-flavor {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* Instructions block: the green/olive inset callout */
+.tpl-mission .mission-instructions {
+  background: #5c6b3c;
+  color: #f3ecd8;
+  border-radius: 0.5em;
+  padding: 0.55em 0.75em;
+  margin: 0 0 0.55em;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.tpl-mission .mission-instructions:last-child { margin-bottom: 0; }
+
+/* Artwork block: full-width, variable-height PNG dropped into the flow */
+.tpl-mission .mission-artwork { margin: 0 0 0.55em; }
+.tpl-mission .mission-artwork:last-child { margin-bottom: 0; }
+.tpl-mission .mission-artwork img { display: block; width: 100%; height: auto; }
+
+/* Response block: optional icon + optional bold label, then the text */
+.tpl-mission .mission-response .icon { vertical-align: -0.15em; }
+
+/* Border block: a deliberate divider between sections */
+.tpl-mission .mission-border {
+  border-top: 1px solid rgba(51,41,28,0.25);
+  margin: 0.5em 0;
+}
