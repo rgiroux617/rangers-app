@@ -86,25 +86,27 @@ const DECKS = {
   /* label + deck size (drives the "LABEL - N OF SIZE" footer) + badge icon.
      Terrain decks reference their own terrain icon; location/new decks (and
      General, which has no terrain symbol) fall back to "pivotal" until they
-     get custom art. Each icon value is a key in TERRAIN_ICONS. */
-  "branch":            { label: "Branch",            size: 5,  icon: "pivotal" },
-  "fractured-wall":    { label: "Fractured Wall",    size: 3,  icon: "pivotal" },
+     get custom art. Each icon value is a key in TERRAIN_ICONS.
+     loc:true marks pivotal-location decks — these lead their deck grid with
+     the landscape Location card and get a Cards button on the Valley map. */
+  "branch":            { label: "Branch",            size: 5,  icon: "pivotal", loc: true },
+  "fractured-wall":    { label: "Fractured Wall",    size: 3,  icon: "pivotal", loc: true },
   "general":           { label: "General",           size: 15, icon: "pivotal" },
   "grassland":         { label: "Grassland",         size: 12, icon: "grasslands" },
   "lakeshore":         { label: "Lakeshore",         size: 12, icon: "lakeshore" },
-  "lone-tree-station": { label: "Lone Tree Station", size: 5,  icon: "pivotal" },
-  "marsh-of-rebirth":  { label: "Marsh of Rebirth",  size: 2,  icon: "pivotal" },
-  "meadow":            { label: "Meadow",            size: 4,  icon: "pivotal" },
+  "lone-tree-station": { label: "Lone Tree Station", size: 5,  icon: "pivotal", loc: true },
+  "marsh-of-rebirth":  { label: "Marsh of Rebirth",  size: 2,  icon: "pivotal", loc: true },
+  "meadow":            { label: "Meadow",            size: 4,  icon: "pivotal", loc: true },
   "mountain-pass":     { label: "Mountain Pass",     size: 12, icon: "mountainterrain" },
-  "northern-outpost":  { label: "Northern Outpost",  size: 3,  icon: "pivotal" },
+  "northern-outpost":  { label: "Northern Outpost",  size: 3,  icon: "pivotal", loc: true },
   "old-growth":        { label: "Old-Growth",        size: 12, icon: "old-growth" },
   "ravine":            { label: "Ravine",            size: 12, icon: "ravine" },
   "river":             { label: "River",             size: 12, icon: "river" },
-  "spire":             { label: "Spire",             size: 6,  icon: "pivotal" },
+  "spire":             { label: "Spire",             size: 6,  icon: "pivotal", loc: true },
   "swamp":             { label: "Swamp",             size: 12, icon: "swamp" },
-  "tumbledown":        { label: "Tumbledown",        size: 3,  icon: "pivotal" },
+  "tumbledown":        { label: "Tumbledown",        size: 3,  icon: "pivotal", loc: true },
   "valley":            { label: "Valley",            size: 14, icon: "valley_set" },
-  "white-sky":         { label: "White Sky",         size: 4,  icon: "pivotal" },
+  "white-sky":         { label: "White Sky",         size: 4,  icon: "pivotal", loc: true },
   "woods":             { label: "Woods",             size: 12, icon: "woods" }
 };
 
@@ -124,6 +126,13 @@ function iconHTML(name) {
 
 function escapeHTML(raw) {
   return String(raw == null ? "" : raw).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* Like escapeHTML but also escapes double-quotes, so a string is safe to
+   drop inside a double-quoted HTML attribute (used for the narrative
+   excerpts we stash on the book icon as data-* attributes). */
+function escapeAttr(raw) {
+  return escapeHTML(raw).replace(/"/g, "&quot;");
 }
 
 function renderText(raw) {
@@ -188,6 +197,37 @@ function renderTest(t) {
 function clearLineHTML(c) {
   if (!c.clear) return "";
   return '<div class="clear-line"><span class="clear-label">Clear</span> ' + renderText(c.clear) + '</div>';
+}
+
+/* Shared book-reference marker: gold book icon with the narrative entry
+   number beneath it (later these will link to narrative excerpts).
+   Templates decide where it sits; CSS scopes handle per-template position. */
+function bookRefHTML(c) {
+  if (c.bookRef === "" || c.bookRef == null) return "";
+
+  /* Gather the up-to-three narrative excerpts. If at least one is filled,
+     the icon becomes an interactive "button": we add the .has-narrative
+     class (which the popup's click handler looks for) and stash each
+     excerpt in a data-narr-N attribute for the modal to read on click. */
+  var narr = [c.narrative1, c.narrative2, c.narrative3].map(function (s) {
+    return (s == null) ? "" : String(s).trim();
+  });
+  var hasNarr = narr.some(function (s) { return s !== ""; });
+
+  var attrs = ' class="book-ref' + (hasNarr ? ' has-narrative' : '') + '"';
+  attrs += ' title="Narrative reference ' + escapeAttr(String(c.bookRef)) +
+           (hasNarr ? ' \u2014 click to read' : '') + '"';
+  if (hasNarr) {
+    attrs += ' role="button" tabindex="0"';
+    attrs += ' data-book-ref="' + escapeAttr(String(c.bookRef)) + '"';
+    narr.forEach(function (s, i) {
+      if (s) attrs += ' data-narr-' + (i + 1) + '="' + escapeAttr(s) + '"';
+    });
+  }
+
+  return '<div' + attrs + '>' +
+         '<img src="' + ICONS.book + '" alt="book">' +
+         '<div class="num">' + escapeHTML(String(c.bookRef)) + '</div></div>';
 }
 
 /* Shared challenge bands (sun / mountain / crest). Used by any
@@ -281,6 +321,8 @@ function renderPathCard(c) {
     html += '<div class="keywords">' + escapeHTML(c.keywords1) + '</div>';
   }
   html += '</div>';
+  /* book marker sits between the title and the presence square (flex order) */
+  html += bookRefHTML(c);
   if (c.presence !== "" && c.presence !== null && !isNaN(c.presence)) {
     html += '<div class="stat-square presence" title="Presence"><span>' + c.presence + '</span></div>';
   }
@@ -434,6 +476,7 @@ function renderMissionCard(c) {
   if (!c.headerArt) html += '<div class="art-placeholder mission-art-placeholder">header artwork</div>';
   html += '<div class="mission-title">' + escapeHTML(c.name || "Untitled") + '</div>';
   if (c.keywords1) html += '<div class="mission-keywords">' + escapeHTML(c.keywords1) + '</div>';
+  html += bookRefHTML(c);   /* pinned top-right of the header band by CSS */
   html += '</div>';
 
   /* ----- body: the ordered block list ----- */
@@ -449,4 +492,96 @@ function renderMissionCard(c) {
 
   html += '</div>'; /* /tpl-mission */
   return html;
+}
+
+/* ============================================================
+   BOOK-REF NARRATIVE POPUP  (shared by builder + viewer)
+   ------------------------------------------------------------
+   Call installBookRefModal(document) ONCE per page, any time
+   after the page's <body> exists. It:
+     - injects its own <style> (so nothing needs adding to
+       card_style.css, and the two tools can't drift),
+     - creates one reusable modal element on <body>,
+     - installs a single click listener that opens the modal when
+       a book icon carrying narratives is clicked, and closes it
+       when anything else is clicked (Escape closes it too).
+
+   The narrative text itself lives in data-narr-1/2/3 attributes
+   that bookRefHTML() writes onto the icon — see above.
+
+   TUNING KNOBS: the colors/sizes of the popup are all in the
+   STYLE string just below (search "nm-box"). It's plain CSS.
+   ============================================================ */
+function installBookRefModal(doc) {
+  doc = doc || document;
+  if (doc.__bookRefModalInstalled) return;   /* run once, even if called twice */
+  doc.__bookRefModalInstalled = true;
+
+  /* ---- 1. inject styles (once) ---- */
+  if (!doc.getElementById("book-ref-modal-style")) {
+    var st = doc.createElement("style");
+    st.id = "book-ref-modal-style";
+    st.textContent =
+      "#narrativeModal{position:fixed;inset:0;z-index:200;display:none;" +
+      "align-items:center;justify-content:center;padding:20px;" +
+      "background:rgba(0,0,0,0.55);}" +
+      "#narrativeModal.show{display:flex;}" +
+      "#narrativeModal .nm-box{max-width:520px;width:100%;max-height:80vh;overflow:auto;" +
+      "background:#f4ecd8;color:#2a2118;border:1px solid #b89b5e;border-radius:10px;" +
+      "box-shadow:0 12px 44px rgba(0,0,0,0.5);padding:18px 20px;" +
+      "font-family:Georgia,'Times New Roman',serif;line-height:1.5;font-size:15px;}" +
+      "#narrativeModal .nm-head{display:flex;align-items:center;gap:8px;" +
+      "font-weight:700;margin-bottom:10px;color:#6b4f1d;}" +
+      "#narrativeModal .nm-head img{width:20px;height:16px;object-fit:contain;}" +
+      "#narrativeModal .nm-entry{padding:9px 0;border-top:1px solid #d9c79b;white-space:pre-wrap;}" +
+      "#narrativeModal .nm-entry:first-of-type{border-top:none;}" +
+      ".book-ref.has-narrative{cursor:pointer;}" +
+      ".book-ref.has-narrative:hover{filter:brightness(1.18);}";
+    (doc.head || doc.documentElement).appendChild(st);
+  }
+
+  /* ---- 2. build the reusable modal element (once) ---- */
+  var modal = doc.getElementById("narrativeModal");
+  if (!modal) {
+    modal = doc.createElement("div");
+    modal.id = "narrativeModal";
+    modal.innerHTML = '<div class="nm-box"></div>';
+    doc.body.appendChild(modal);
+  }
+  var box = modal.querySelector(".nm-box");
+
+  function closeModal() { modal.classList.remove("show"); }
+
+  function openFrom(el) {
+    var ref = el.getAttribute("data-book-ref") || "";
+    var html = '<div class="nm-head"><img src="' + ICONS.book + '" alt="">Narrative ' +
+               escapeHTML(ref) + '</div>';
+    for (var i = 1; i <= 3; i++) {
+      var t = el.getAttribute("data-narr-" + i);
+      if (t) html += '<div class="nm-entry">' + renderText(t) + '</div>';
+    }
+    box.innerHTML = html;
+    modal.classList.add("show");
+  }
+
+  /* ---- 3. one listener does open + close ----
+     Capture phase (the `true` below) means this runs BEFORE other click
+     handlers on the way down. So when a book icon is clicked inside a
+     viewer grid cell, we can stopPropagation() and the cell's own
+     "expand this card" handler never fires. */
+  doc.addEventListener("click", function (e) {
+    var trigger = (e.target && e.target.closest)
+      ? e.target.closest(".book-ref.has-narrative")
+      : null;
+    if (trigger) {
+      e.stopPropagation();
+      openFrom(trigger);
+      return;
+    }
+    if (modal.classList.contains("show")) closeModal();
+  }, true);
+
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.keyCode === 27) closeModal();
+  });
 }

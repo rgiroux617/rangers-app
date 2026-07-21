@@ -212,6 +212,17 @@
 .stat-square.harm { background: var(--harm); }
 .stat-square.progress { background: var(--progress); }
 
+/* ----- Book reference marker (SHARED): book icon with the narrative entry
+   number beneath. In the Path header it's a flex item just left of the
+   presence square (matching the physical card's corner); on Missions it
+   pins to the header band's top-right. Number inherits the surrounding
+   text color. Tuning knobs: img width/height for the icon, .num font-size. */
+.book-ref { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.book-ref img { width: 1.35em; height: 1.1em; object-fit: contain; display: block; }
+.book-ref .num { font-size: 0.62em; font-weight: 700; margin-top: 0.15em; }
+.tpl-mission .book-ref { position: absolute; top: 0.45em; right: 0.55em; z-index: 4;
+  color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+
 /* VIEWER: enlarge just the harm/progress boxes (and their numerals, so
    the digit stays proportional) via --stat-boost. Presence is untouched.
    Defaults to 1.0 (no-op) above; index.html overrides it locally. */
@@ -508,7 +519,7 @@
   align-items: flex-end;
 }
 .tpl-location .loc-progress .per-ranger {
-  font-size: 0.5em;   /* overrides the generic ".stat-square span" 1.4em rule above */
+  font-size: 0.9em;   /* overrides the generic ".stat-square span" 1.4em rule above */
   font-weight: 800;
   margin-left: 0.05em;
   margin-bottom: 0.2em;
@@ -517,6 +528,11 @@
   margin-left: var(--loc-spine-w);
   flex: 0 0 auto;
 }
+/* The shared clear-line and challenge bands are full-width blocks; on the
+   landscape template the brown spine runs the full card height, so they
+   must shift past it like .loc-text does or their left edge clips under it. */
+.tpl-location .clear-line,
+.tpl-location .challenge-band { margin-left: var(--loc-spine-w); }
 /* Footer: shift past the spine (it runs the full card height and was
    painting over the first few characters), center the deck-info text
    specifically while keeping artist/copyright pinned to their corners,
@@ -574,8 +590,9 @@
   position: relative;
   color: #fff;
   font-weight: 700;
-  font-size: 1.2em;
+  font-size: 1.4em;
   text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  top: -0.65em;
 }
 .tpl-mission .mission-keywords {
   position: relative;

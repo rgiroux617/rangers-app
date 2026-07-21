@@ -52,6 +52,12 @@ body {
 }
 .modes button:hover { color: var(--text); border-color: var(--text-dim); }
 .modes button.active { color: #1d1a15; background: var(--accent); border-color: var(--accent); }
+.kw-search { background: transparent; color: var(--text);
+  border: 1px solid var(--panel-line); border-radius: 999px;
+  padding: 7px 14px; font-size: 13px; font-family: inherit; width: 140px; }
+.kw-search:focus { outline: none; border-color: var(--accent); }
+.kw-search::placeholder { color: var(--text-dim); }
+body.map-mode .kw-search, body.tests-mode .kw-search { display: none; }
 
 .subchips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .subchips:empty { display: none; }
@@ -203,6 +209,13 @@ body.map-mode #mapStage {
 .mv-btn.active { background: var(--accent, #c9a44c); color: #1d1a15; border-color: var(--accent, #c9a44c); font-weight: 600; }
 .mv-edge-line.route { stroke-width: 8 !important; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px #fff); }
 .mv-node-dot.route-end { stroke: #fff; stroke-width: 4; }
+.mv-node-count { font-family: -apple-system, sans-serif; font-weight: 700; fill: #1a1712; pointer-events: none; }
+.mv-cards-btn { margin-top: 9px; }
+.mv-cards-btn.glow { border-color: var(--accent, #c9a44c); color: var(--accent, #c9a44c);
+  animation: mv-glow 1.6s ease-in-out infinite; }
+@keyframes mv-glow { 0%,100% { box-shadow: 0 0 3px rgba(201,164,76,0.35); }
+                     50%     { box-shadow: 0 0 11px rgba(201,164,76,0.8); } }
+@media (prefers-reduced-motion: reduce){ .mv-cards-btn.glow { animation: none; box-shadow: 0 0 6px rgba(201,164,76,0.6); } }
 #mvRoute { margin-top: 10px; background: var(--panel, #2d2922); border: 1px solid var(--panel-line, #4a4335); border-radius: 8px; padding: 12px; display: none; }
 #mvRoute .mv-rt-head { font-size: 13px; color: #f3ead4; font-weight: 600; margin-bottom: 8px; }
 #mvRoute .mv-leg { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
@@ -231,12 +244,25 @@ body.tests-mode #testsStage { display: block; }
 .grid-inner { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; align-items: start; padding: 14px 12px 40px; }
 .grid-cell { cursor: pointer; transition: transform .1s; }
 .grid-cell:hover { transform: translateY(-2px); }
-/* Landscape Location cards span 2 grid columns — roughly the correct
-   relative physical scale next to portrait neighbors. Falls back to a
-   single column on very narrow screens where only one column exists. */
-.grid-cell:has(.tpl-location) { grid-column: span 2; }
-@media (max-width: 480px){ .grid-cell:has(.tpl-location) { grid-column: auto; } }
+/* Landscape cells (Location cards and rotated backs) span 2 grid columns —
+   roughly the correct relative physical scale next to portrait neighbors.
+   Falls back to a single column on very narrow screens. */
+.grid-cell:has(.tpl-location), .grid-cell:has(.card-back.landscape) { grid-column: span 2; }
+@media (max-width: 480px){ .grid-cell:has(.tpl-location), .grid-cell:has(.card-back.landscape) { grid-column: auto; } }
 .grid-cell .card:has(> .tpl-location) { width: 100%; }  /* overrides the shared 140% rule */
+.grid-cell.back-cell { cursor: default; }
+.grid-cell.back-cell:hover { transform: none; }
+
+/* ---- card backs (undiscovered slots in deck grids) ---- */
+.card-back { position: relative; width: 100%; aspect-ratio: 2.5 / 3.5;
+  border-radius: 4.5% / 3.2%; overflow: hidden; opacity: 0.9; }
+.card-back img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-back.landscape { aspect-ratio: 3.5 / 2.5; }
+/* Rotate the portrait back art into the landscape frame: pre-rotation the
+   img is sized (container height) x (container width) — 71.43% = 2.5/3.5
+   of width, 140% of height — so after the 90° turn it fills exactly. */
+.card-back.landscape img { position: absolute; top: 50%; left: 50%;
+  width: 71.43%; height: 140%; transform: translate(-50%,-50%) rotate(90deg); }
 .grid-empty { color: var(--text-dim); text-align: center; padding: 50px 20px; font-size: 14px; }
 
 /* ---- quantity stack (grid view): thin "card top" slivers peeking
@@ -287,6 +313,7 @@ body.tests-mode #testsStage { display: block; }
     <button data-mode="decks">Decks</button>
     <button data-mode="map">Map</button>
     <button data-mode="tests">Tests</button>
+    <input id="kwSearch" class="kw-search" type="search" placeholder="&#128269; keywords" autocomplete="off">
   </div>
   <div class="subchips" id="subchips"></div>
 </div>
@@ -364,6 +391,7 @@ let items = [];      /* current filtered + sorted list */
 let index = 0;       /* current slide */
 let slideW = 360;    /* px width of one slide (set on layout) */
 let viewLayout = "single";  /* "single" | "grid" */
+let kw = "";                /* live keyword search — overrides mode filters */
 
 /* ---- small helpers ---- */
 function typeOf(c){ return String(c.keywords1 || "").split("/")[0].trim().toLowerCase(); }
@@ -372,6 +400,18 @@ function setOf(c){ return (c.deck && c.deck.set) ? c.deck.set : ""; }
 function qtyOf(c){ var q = c.quantity; return (q == null || q === "") ? 1 : q; }
 function distinct(arr){ return arr.filter(function(v,i){ return arr.indexOf(v) === i; }); }
 function clamp(n,lo,hi){ return Math.max(lo, Math.min(hi, n)); }
+/* Normalizes names to DECKS keys: "The Fractured Wall" -> "fractured-wall".
+   Used to match map node sets and Location card names to deck keys. */
+function deckSlug(s){ return String(s || "").toLowerCase().replace(/^the\s+/,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+/* Jump from the map straight to a deck's grid (Cards button target). */
+function gotoDeck(deckKey){
+  clearSearch();   /* function declaration — hoisted, safe to call from here */
+  document.body.classList.remove("map-mode","tests-mode");
+  document.querySelectorAll(".modes button").forEach(function(b){ b.classList.toggle("active", b.dataset.mode === "decks"); });
+  mode = "decks"; chip = deckKey; index = 0;
+  setViewLayout("grid");
+  refresh(false);   /* false = keep the chip we just set */
+}
 
 const TERRAIN_ORDER = ["woods","grasslands","lakeshore","mountainterrain","old-growth","ravine","river","swamp","pivotal","valley_set"];
 function terrainRank(t){ var i = TERRAIN_ORDER.indexOf(t); return i < 0 ? 99 : i; }
@@ -381,6 +421,15 @@ function pretty(s){ return String(s || "").replace(/[_-]/g," ").replace(/\b\w/g,
 function buildList(){
   var list = ALL.slice();
   var chips = [];
+  /* ---- keyword search: when active it takes over entirely — every card
+     whose keywords (either field) contain the text, no mode filter, no chips ---- */
+  if (kw){
+    list = list.filter(function(c){
+      return (String(c.keywords1 || "") + " / " + String(c.keywords2 || "")).toLowerCase().indexOf(kw) >= 0;
+    });
+    list.sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });
+    return { items: list, chips: [] };
+  }
   if (mode === "terrain"){
     chips = distinct(ALL.map(function(c){ return c.terrain; }).filter(Boolean))
               .sort(function(a,b){ return terrainRank(a) - terrainRank(b); });
@@ -389,6 +438,22 @@ function buildList(){
     list.sort(function(a,b){ return terrainRank(a.terrain) - terrainRank(b.terrain) || num(a) - num(b); });
   } else if (mode === "beings"){
     list = list.filter(function(c){ return typeOf(c) === "being"; });
+    /* Dynamic sub-type chips: every keyword after the leading "Being"
+       (Human, Predator, Prey, Mammal, Ranger, Biomeld, Villager, ...)
+       — self-maintains as new cards are discovered. */
+    var subs = [];
+    list.forEach(function(c){
+      String(c.keywords1 || "").split("/").slice(1).forEach(function(t){
+        t = t.trim(); if (t && subs.indexOf(t) < 0) subs.push(t);
+      });
+    });
+    subs.sort();
+    chips = ["All"].concat(subs);
+    if (chip !== "All"){
+      list = list.filter(function(c){
+        return String(c.keywords1 || "").split("/").slice(1).some(function(t){ return t.trim() === chip; });
+      });
+    }
     list.sort(function(a,b){ return (a.presence||0) - (b.presence||0) || String(a.name).localeCompare(String(b.name)); });
   } else if (mode === "locations"){
     list = list.filter(function(c){ return typeOf(c) === "location"; });
@@ -398,7 +463,9 @@ function buildList(){
     list = list.filter(function(c){ return c.cardType === "mission"; });
     list.sort(function(a,b){ return num(a) - num(b) || String(a.name).localeCompare(String(b.name)); });
   } else if (mode === "decks"){
-    chips = distinct(ALL.map(setOf).filter(Boolean)).sort();
+    /* Every deck in the game gets a chip (undiscovered decks show all card
+       backs in grid view), plus any stray sets present in the data. */
+    chips = distinct(Object.keys(DECKS).concat(ALL.map(setOf).filter(Boolean))).sort();
     chips = ["All"].concat(chips);
     if (chip !== "All") list = list.filter(function(c){ return setOf(c) === chip; });
     list.sort(function(a,b){ return String(setOf(a)).localeCompare(String(setOf(b))) || num(a) - num(b); });
@@ -491,9 +558,21 @@ function refresh(resetChip){
   updateCounter();
 }
 
+/* ---- keyword search wiring: live filter; picking a mode clears it ---- */
+document.getElementById("kwSearch").addEventListener("input", function(){
+  kw = this.value.trim().toLowerCase();
+  index = 0;
+  refresh(false);
+});
+function clearSearch(){
+  kw = "";
+  var ks = document.getElementById("kwSearch"); if (ks) ks.value = "";
+}
+
 /* ---- mode buttons ---- */
 document.querySelectorAll(".modes button").forEach(function(btn){
   btn.addEventListener("click", function(){
+    clearSearch();
     document.querySelectorAll(".modes button").forEach(function(b){ b.classList.remove("active"); });
     btn.classList.add("active");
     mode = btn.dataset.mode;
@@ -571,11 +650,36 @@ function setViewLayout(v){
 function renderGrid(){
   var g = document.getElementById("gridInner");
   g.innerHTML = "";
-  if (!items.length){ g.innerHTML = '<div class="grid-empty">No cards match this view yet.</div>'; return; }
+  /* ---- build the slot list. In Decks mode with a specific deck chip we
+     show the FULL physical deck: pivotal location decks lead with their
+     landscape Location card (matched by name slug, or a rotated card back
+     if undiscovered), then discovered path cards, then one portrait card
+     back per undiscovered physical copy (deck size minus total qty). ---- */
+  var slots = [];
+  var d = (mode === "decks" && chip !== "All" && !kw) ? DECKS[chip] : null;
+  if (d){
+    if (d.loc){
+      var locCard = ALL.filter(function(c){ return c.cardType === "location" && deckSlug(c.name) === chip; })[0];
+      slots.push(locCard ? { card: locCard } : { back: "landscape" });
+    }
+    items.forEach(function(c){ slots.push({ card: c }); });
+    var discovered = items.reduce(function(s,c){ return s + qtyOf(c); }, 0);
+    for (var b = Math.max(0, d.size - discovered); b > 0; b--) slots.push({ back: "portrait" });
+  } else {
+    items.forEach(function(c){ slots.push({ card: c }); });
+  }
+  if (!slots.length){ g.innerHTML = '<div class="grid-empty">No cards match this view yet.</div>'; return; }
   var SHIM_STEP = 8;   /* px each extra copy's sliver peeks above the one in front */
   var SHIM_MAX  = 5;   /* stop adding slivers past this many extra copies */
-  items.forEach(function(c, i){
-    var cell = document.createElement("div"); cell.className = "grid-cell"; cell.dataset.i = i;
+  slots.forEach(function(slot){
+    var cell = document.createElement("div"); cell.className = "grid-cell";
+    if (slot.back){
+      cell.classList.add("back-cell");
+      cell.innerHTML = '<div class="card-back ' + slot.back + '"><img src="ER_Art/ER_back.png" alt="undiscovered card"></div>';
+      g.appendChild(cell);
+      return;
+    }
+    var c = slot.card;
     var stack = document.createElement("div"); stack.className = "card-stack";
     var shimCount = Math.min(Math.max(qtyOf(c) - 1, 0), SHIM_MAX);
     if (shimCount > 0) stack.style.paddingTop = (shimCount * SHIM_STEP) + "px";
@@ -590,7 +694,7 @@ function renderGrid(){
     if (c.frameHeight != null && c.frameHeight !== "") card.style.setProperty("--frame-height-px", c.frameHeight);
     stack.appendChild(card);
     cell.appendChild(stack);
-    cell.addEventListener("click", function(){ expandCard(i); });
+    cell.addEventListener("click", function(){ expandCard(c); });
     g.appendChild(cell);
   });
   layoutGrid();
@@ -607,8 +711,8 @@ function layoutGrid(){
     card.style.fontSize = ((isLandscape ? w * (2.5 / 3.5) : w) / 21) + "px";
   });
 }
-function expandCard(i){
-  var c = items[i]; if (!c) return;
+function expandCard(c){
+  if (!c) return;
   var qtyEl = document.getElementById("cardModalQty");
   if (qtyEl) qtyEl.textContent = "Qty \u00d7" + qtyOf(c);
   var inner = document.getElementById("cardModalCard");
@@ -750,13 +854,17 @@ var MapView = (function(){
       parts.push('<line class="'+cls+'" data-edge="'+i+'" x1="'+vx(a.x)+'" y1="'+vy(a.y)+'" x2="'+vx(b.x)+'" y2="'+vy(b.y)+'" stroke="'+tColor(e.terrain)+'" stroke-width="4" vector-effect="non-scaling-stroke" '+dash+'/>');
     });
     nodes.forEach(function(n){
-      var r=n.tier==="central"?11:7;
+      var dk = n.set ? deckSlug(n.set) : null; if (dk && !DECKS[dk]) dk = null;
+      var r = dk ? 15 : (n.tier==="central"?11:7);   /* deck nodes grow to fit their count */
       var cls="mv-node-dot";
       if(n.id===selId) cls+=" sel"; else if(nbr.indexOf(n.id)>=0) cls+=" nbr";
       if(n.id===hovId) cls+=" hov";
       if(n.id===routeFrom||n.id===routeTo) cls+=" route-end";
       var fill=n.tier==="central"?"var(--central)":"var(--regular)";
       parts.push('<circle class="'+cls+'" data-node="'+n.id+'" cx="'+vx(n.x)+'" cy="'+vy(n.y)+'" r="'+r+'" fill="'+fill+'"/>');
+      if(dk){
+        parts.push('<text class="mv-node-count" font-size="13" text-anchor="middle" x="'+vx(n.x)+'" y="'+(vy(n.y)+4.5)+'">'+DECKS[dk].size+'</text>');
+      }
       if(labelVisible()){
         var fs=n.tier==="central"?15:13;
         parts.push('<text class="mv-node-label" font-size="'+fs+'" x="'+(vx(n.x)+r+3)+'" y="'+(vy(n.y)+4)+'">'+esc(n.name)+'</text>');
@@ -786,8 +894,19 @@ var MapView = (function(){
                 (a.vehicle_required?' <span class="mv-veh">\u26df vehicle</span>':"")+'</div>';
         });
       }
-      html+='<div class="mv-note">Next: selecting a location will filter the reader to its cards.</div>';
+      var dk = n.set ? deckSlug(n.set) : null; if (dk && !DECKS[dk]) dk = null;
+      if (dk){
+        /* discovered = path cards in this deck (by qty) + its Location card */
+        var found = ALL.reduce(function(s,c){
+          if (setOf(c) === dk) return s + qtyOf(c);
+          if (c.cardType === "location" && deckSlug(c.name) === dk) return s + 1;
+          return s;
+        }, 0);
+        html+='<button class="mv-btn mv-cards-btn'+(found>0?" glow":"")+'" id="mvCardsBtn">Cards \u00b7 '+found+' of '+(DECKS[dk].size+1)+' found</button>';
+      }
       d.innerHTML=html;
+      var cb=$("mvCardsBtn");
+      if(cb) cb.onclick=function(){ gotoDeck(dk); };
     } else if(selEdgeIdx!=null){
       var e=edges[selEdgeIdx], a=byId[e.from], b=byId[e.to];
       d.innerHTML='<div class="mv-dname">'+esc(a.name)+' \u2194 '+esc(b.name)+'</div>'+
@@ -950,6 +1069,11 @@ var MapView = (function(){
 
   return { ensureLoaded: ensureLoaded };
 })();
+
+/* Book-icon narrative popup (defined in card_render.js). Works across
+   single, grid and expanded-card views via one delegated listener.
+   Wired before loadData() so it never depends on the fetch succeeding. */
+installBookRefModal(document);
 
 loadData();
 
