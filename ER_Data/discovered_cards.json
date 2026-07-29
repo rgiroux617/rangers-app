@@ -1151,5 +1151,191 @@
       "number": 2,
       "copyright": "©2026 BUGMAN LLC"
     }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Lunn, Post Tender",
+    "bookRef": "41",
+    "narrative1": "not started (not yet found, see mision)",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Being / Human / Ranger",
+    "keywords2": "Friendly.",
+    "placement": "within_reach",
+    "presence": 2,
+    "harm": 3,
+    "progress": 16,
+    "artwork": "ER_Art/Lunn.png",
+    "topBleed": 0,
+    "frameHeight": 740,
+    "condition1": "",
+    "condition2": "",
+    "tests": [],
+    "clear": "{progress} or {harm}: {book} 41",
+    "challenge": {
+      "sun": "If Northern Outpost is the current location, Lunn begrudgingly gets to work. {then} Discard 1 neglect from the location.",
+      "crest": "If there is an active predator, exhaust it. {then} Add {harm} to this being equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "northern-outpost",
+      "number": 1,
+      "copyright": "©2022 EBG"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "A Trick of da Light",
+    "bookRef": "39",
+    "narrative1": "completed. provides Translocator reward card",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Feature / ???",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 0,
+    "harm": 0,
+    "progress": 8,
+    "artwork": "ER_Art/a_trick_of_the_light.png",
+    "topBleed": 0,
+    "frameHeight": 1050,
+    "condition1": "",
+    "condition2": "",
+    "tests": [],
+    "clear": "{progress}: {book} 39",
+    "challenge": {
+      "sun": "If there is an odd number of {progress} on this feature, the strange phenomenon vanishes. {then} shuffle it into the path deck.",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "northern-outpost",
+      "number": 2,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "The Deep Woods",
+    "bookRef": "40",
+    "narrative1": "flavor only.  everything else on card.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Feature / Flora",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 3,
+    "harm": 6,
+    "progress": 16,
+    "artwork": "ER_Art/deep_woods.png",
+    "topBleed": 0,
+    "frameHeight": 628,
+    "condition1": "While your {ranger} is on this feature you can use the following reponse:",
+    "condition2": "Response: When a being fatigues you, you may add any number of {harm} to this feature to prevent an equal amount of fatigue.",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "exploration",
+        "verb": "Hide",
+        "difficulty": 1,
+        "flavor": "in the dense undergrowth to move your {ranger} to this feature.",
+        "effect": "",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": "Exhaust this feature. {then} search the path deck for the next predator and put it into play."
+    },
+    "deck": {
+      "set": "northern-outpost",
+      "number": 3,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "mission",
+    "quantity": 1,
+    "name": "Search",
+    "bookRef": "",
+    "narrative1": "",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Mission / Side",
+    "headerArt": "ER_Art/mission.png",
+    "blocks": [
+      {
+        "type": "flavor",
+        "text": "You are following the trail of a missing local."
+      },
+      {
+        "type": "note",
+        "text": "When a feature enters play, if your current location is not a ranger station, add 2 trail tokens to it."
+      },
+      {
+        "type": "note",
+        "text": "When a card  with trail tokens on it is cleared, move those tokens to this mission."
+      },
+      {
+        "type": "border"
+      },
+      {
+        "type": "instructions",
+        "text": "Have 16 trail tokens on this mission: {book} 1.45"
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "They must have come this way. Move 1 trail token from a feature to another feature.",
+      "mountain": "The trail grows cold. Discard 1 trail token from a feature.",
+      "crest": "The urgency of the task weighs on you.  Suffer 1 fatigue."
+    },
+    "deck": {
+      "number": 31,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "mission",
+    "quantity": 1,
+    "name": "Helping Hand",
+    "bookRef": "",
+    "narrative1": "",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Mission / Side",
+    "headerArt": "ER_Art/mission.png",
+    "blocks": [
+      {
+        "type": "flavor",
+        "text": "You have agreed to help this person reach a place they seek."
+      },
+      {
+        "type": "note",
+        "text": "Do not add this mission to the campaign tracker.  If you do not complete this mission by the end of the day, the opportunity is lost for now."
+      },
+      {
+        "type": "border"
+      },
+      {
+        "type": "note",
+        "text": "The attached being gains persistent."
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "mountain": "",
+      "crest": ""
+    },
+    "deck": {
+      "number": 3,
+      "copyright": "©2026 BUGMAN LLC"
+    }
   }
 ]
