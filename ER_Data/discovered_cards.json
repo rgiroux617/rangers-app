@@ -1337,5 +1337,405 @@
       "number": 3,
       "copyright": "©2026 BUGMAN LLC"
     }
+  },
+  {
+    "cardType": "path",
+    "quantity": 2,
+    "name": "Circling Irix",
+    "bookRef": "",
+    "narrative1": "flavor only.  everything else on card.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Being / Predator / Avian",
+    "keywords2": "Persistent",
+    "placement": "on_the_way",
+    "presence": 2,
+    "harm": 3,
+    "progress": 7,
+    "artwork": "ER_Art/circling_irix.png",
+    "topBleed": 33,
+    "frameHeight": 612,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "SPI",
+        "approach": "conflict",
+        "verb": "Scare",
+        "difficulty": 2,
+        "flavor": "off the loitering carrion-eater to",
+        "effect": "place this being on top of the path deck.  If you fail, suffer 1 injury",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "If this being is along the way, move it within reach. {then} it fatigues you.",
+      "crest": "If this being is within reach and you have 3 or more fatigue, exhaust it. {then}  Suffer 1 injury.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "mountain-pass",
+      "number": 1,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 2,
+    "name": "Pouncing Atrox",
+    "bookRef": "",
+    "narrative1": "flavor only.  everything else on card.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Being / Predator / Mammal",
+    "keywords2": "Ambush",
+    "placement": "on_the_way",
+    "presence": 2,
+    "harm": 4,
+    "progress": 6,
+    "artwork": "ER_Art/pouncing_atrox.png",
+    "topBleed": 23,
+    "frameHeight": 870,
+    "condition1": "",
+    "condition2": "",
+    "tests": [],
+    "clear": "",
+    "challenge": {
+      "sun": "If there is another active predator, the Atrox pounces. {then} Add 2 {harm} to that predator and 1 {harm} to this being.",
+      "crest": "If you have 2 or more fatigue, exhaust this being. {then} Suffer 1 injury.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "mountain-pass",
+      "number": 3,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 2,
+    "name": "Agitated Meadowlarks",
+    "bookRef": "",
+    "narrative1": "flavor only.  everything else on card.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Being / Prey / Avian",
+    "keywords2": "",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 1,
+    "progress": 3,
+    "artwork": "ER_Art/agitated_meadowlarks.png",
+    "topBleed": 4,
+    "frameHeight": 726,
+    "condition1": "Response: before a being moves or enters play from within reach, you may remove your {ranger} from this prey to exhaust that being.",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "SPI",
+        "approach": "connection",
+        "verb": "Listen",
+        "difficulty": 1,
+        "flavor": "for the meadowlarks song of warning to",
+        "effect": "move your {ranger} to this being.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": "If there is an active predator, exhaust it.  {then} Add {harm} to this being equal to that predator's presence."
+    },
+    "deck": {
+      "set": "mountain-pass",
+      "number": 5,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Fresh Sitka Carcass",
+    "bookRef": "",
+    "narrative1": "flavor only.  everything else on card.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Feature / Prey",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 3,
+    "harm": 3,
+    "progress": 0,
+    "artwork": "ER_Art/fresh_sitka_carcass.png",
+    "topBleed": 0,
+    "frameHeight": 755,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "connection",
+        "verb": "Watch",
+        "difficulty": 2,
+        "flavor": "for an opportunistic carnivore to",
+        "effect": "move your {ranger} to this feature.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "If you {ranger} is not on this feature, exhaust this feature. {then} Search the path deck for the next predator and put it in play.",
+      "crest": "",
+      "mountain": "If there is an active predator, exhaust it.  {then} Add {harm} to this being equal to that predator's presence."
+    },
+    "deck": {
+      "set": "mountain-pass",
+      "number": 7,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 2,
+    "name": "Fractalwire",
+    "bookRef": "",
+    "narrative1": "flavor only.  everything else on card.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Feature / Hazard / Flora / Obstacle",
+    "keywords2": "Obstacle.",
+    "placement": "within_reach",
+    "presence": 2,
+    "harm": 2,
+    "progress": 6,
+    "artwork": "ER_Art/fractalwire.png",
+    "topBleed": 0,
+    "frameHeight": 820,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "FOC",
+        "approach": "conflict",
+        "verb": "Break",
+        "difficulty": 2,
+        "flavor": "the bladed coils to",
+        "effect": "Add 1 {harm} to this feature for every 2 effort.  If you fail suffer 1 injury.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": "Add 1 {harm} to each being within reach."
+    },
+    "deck": {
+      "set": "mountain-pass",
+      "number": 7,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 2,
+    "name": "Shale Scree",
+    "bookRef": "",
+    "narrative1": "flavor only.  everything else on card.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Feature / Hazard / Ascent/ Obstacle",
+    "keywords2": "Obstacle.",
+    "placement": "on_the_way",
+    "presence": 2,
+    "harm": 0,
+    "progress": 6,
+    "artwork": "ER_Art/fractalwire.png",
+    "topBleed": 0,
+    "frameHeight": 820,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "exploration",
+        "verb": "Scramble",
+        "difficulty": 2,
+        "flavor": "up the slope of shifting rocks to",
+        "effect": "Add 3 {progress} to this feature for every 2 effort.  If you fail, resolve the mountain challenge effect.",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "If this feature is within reach, shuffle it into the path deck.  {then} Suffer 1 injury.",
+      "mountain": "Move this card within reach.  {then} it fatigues you.  Move each being to another area."
+    },
+    "deck": {
+      "set": "mountain-pass",
+      "number": 10,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Spiderline Stanchion",
+    "bookRef": "",
+    "narrative1": "flavor only.  everything else on card.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Feature / Structure",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 0,
+    "harm": 0,
+    "progress": 0,
+    "artwork": "ER_Art/spiderline_stanchion.png",
+    "topBleed": 0,
+    "frameHeight": 692,
+    "condition1": "During your turn, if you {ranger} is on this feature, you may treat obstacles as if they did not have the obstacle keyword.",
+    "condition2": "Response:  when you travel, if all {ranger} are on this feature, you may travel to a location up to 2 paths away.  Use the terrain of the second path.",
+    "tests": [
+      {
+        "aspect": "SPI",
+        "approach": "reason",
+        "verb": "Brace",
+        "difficulty": 3,
+        "flavor": "yourself for the ride to move your {ranger} to this feature.",
+        "effect": "",
+        "fail": ""
+      }
+    ],
+    "clear": "",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "mountain-pass",
+      "number": 12,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Ren Kobo, Merchant",
+    "bookRef": "83",
+    "narrative1": "on clear:  Each Ranger may return a gear from their hand to the collection. If they did, then they choose a starting gear card from the collection that they meet the stat requirement for, and add it to their hand. (This alteration to their deck is permanent.)",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Being / Human / Villager",
+    "keywords2": "Friendly.  Persistent.",
+    "placement": "on_the_way",
+    "presence": 1,
+    "harm": 4,
+    "progress": 16,
+    "artwork": "ER_Art/Ren_Kobo.png",
+    "topBleed": 0,
+    "frameHeight": 721,
+    "condition1": "",
+    "condition2": "",
+    "tests": [],
+    "clear": "{progress} or {harm}: {book} 83",
+    "challenge": {
+      "sun": "Add 1 {progress} to the location as Ren shares hios usual routes with you.",
+      "crest": "If there is an active predator, exhaust it.  {then} Add {harm} to this being equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "valley",
+      "number": 3,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Sil Belai, Artist",
+    "bookRef": "82",
+    "narrative1": "A) Sounds fun! Remove all , and attach the HELPING HAND mission to Sil.\nB) Some other time. Discard Sil. Each Ranger soothes 2 fatigue.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Being / Human / Villager",
+    "keywords2": "Friendly.",
+    "placement": "within_reach",
+    "presence": 1,
+    "harm": 4,
+    "progress": 12,
+    "artwork": "ER_Art/Sil_Belai.png",
+    "topBleed": 0,
+    "frameHeight": 721,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "SPI",
+        "approach": "reason",
+        "verb": "Pose",
+        "difficulty": 2,
+        "flavor": "heroically to add 4 {progress} to this being.  If you fail, suffer 1 fatigue as you pull something.",
+        "effect": "",
+        "fail": ""
+      }
+    ],
+    "clear": "{progress} or {harm}: {book} 82",
+    "challenge": {
+      "sun": "",
+      "crest": "If there is an active predator, exhaust it.  {then} Add {harm} to this being equal to that predator's presence.",
+      "mountain": ""
+    },
+    "deck": {
+      "set": "valley",
+      "number": 4,
+      "copyright": "©2026 BUGMAN LLC"
+    }
+  },
+  {
+    "cardType": "path",
+    "quantity": 1,
+    "name": "Arcology Sinkhole",
+    "bookRef": "78",
+    "narrative1": "On clear: Each Ranger shuffles up to two cards from their discard into their deck.",
+    "narrative2": "",
+    "narrative3": "",
+    "keywords1": "Feature / Ruin",
+    "keywords2": "",
+    "placement": "on_the_way",
+    "presence": 2,
+    "harm": 4,
+    "progress": 12,
+    "artwork": "ER_Art/arcology_sinkhole.png",
+    "topBleed": 0,
+    "frameHeight": 721,
+    "condition1": "",
+    "condition2": "",
+    "tests": [
+      {
+        "aspect": "AWA",
+        "approach": "exploration",
+        "verb": "Explore",
+        "difficulty": 2,
+        "flavor": "the lanyrinthine structure to",
+        "effect": "move your {ranger} to this feature.",
+        "fail": ""
+      }
+    ],
+    "clear": "{progress}: if a {ranger} is on this feature {book} 78",
+    "challenge": {
+      "sun": "",
+      "crest": "",
+      "mountain": "The sinkhole widens. Discard 1 {progress} from a feature.  If you cannot, the feature fatigues you."
+    },
+    "deck": {
+      "set": "valley",
+      "number": 6,
+      "copyright": "©2026 BUGMAN LLC"
+    }
   }
 ]
